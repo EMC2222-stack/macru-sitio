@@ -166,8 +166,8 @@
     .photo .tag.render { opacity:1; background:var(--gold); }
     .gallery-count { margin:-14px 0 28px; font-size:13px; color:var(--text-muted); }
 
-    /* ── MACRU HOME ── */
-    #home { background:var(--white); border-top:1px solid var(--cream-dark); }
+    /* ── MACRU MOBILIARIO ── */
+    #mobiliario { background:var(--white); border-top:1px solid var(--cream-dark); }
     .home-head { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; margin-bottom:48px; }
     .home-head .section-title { margin-bottom:0; }
     .home-head .section-sub { max-width:440px; margin:0; }
@@ -188,7 +188,7 @@
       background:#111; color:#fff; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; overflow:hidden; }
     .socio-bar strong { font-weight:700; letter-spacing:.16em; }
     .socio-bar em { font-style:normal; text-transform:none; letter-spacing:.02em; color:rgba(255,255,255,.7); margin-left:12px; overflow:hidden; text-overflow:ellipsis; }
-    .con-socio nav { top:34px; }
+    .con-socio nav:not(.mbar) { top:34px; }
     @media (max-width:760px){ .socio-bar em { display:none; } }
 
     /* ── COTIZADOR ── */
@@ -246,11 +246,10 @@
     /* ── BARRA FIJA EN CELULAR ── */
     .mbar { display:none; }
     @media (max-width:760px){
-      .mbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:150; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      .mbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; position:fixed; left:0; right:0; top:auto; bottom:0; height:auto; z-index:150; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
         background:rgba(255,255,255,.97); border-top:1px solid var(--cream-dark); box-shadow:0 -6px 24px rgba(0,0,0,.08); }
       .mbar a { display:flex; align-items:center; justify-content:center; gap:8px; height:46px; font:600 12.5px 'Raleway',sans-serif; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; border-radius:2px; }
-      .mbar .c { background:#111; color:#fff; } .mbar .w { background:#25D366; color:#fff; }
-      .wa-float { display:none !important; }
+      .mbar .c { background:#111; color:#fff; } .mbar .w { background:#fff; color:#111; border:1px solid #111; }
       body { padding-bottom:70px; }
     }
 
@@ -330,9 +329,55 @@
     .contact-detail-value a { color:var(--stone); text-decoration:none; }
     .contact-detail-value a:hover { color:var(--gold); }
 
-    /* WhatsApp float */
-    .wa-float { position:fixed; bottom:32px; right:32px; z-index:200; width:60px; height:60px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(37,211,102,.4); text-decoration:none; transition:transform .2s,box-shadow .2s; }
-    .wa-float:hover { transform:scale(1.08); box-shadow:0 8px 30px rgba(37,211,102,.55); }
+
+    /* ── ASISTENTE WEB (lado izquierdo) ── */
+    .ax-btn { position:fixed; left:28px; bottom:28px; z-index:210; display:flex; align-items:center; gap:10px; height:58px; padding:0 22px 0 8px; border:0; border-radius:40px; background:#111; color:#fff; cursor:pointer;
+      box-shadow:0 10px 30px rgba(0,0,0,.28); font:600 13px 'Raleway',sans-serif; letter-spacing:.06em; transition:transform .2s, box-shadow .2s; }
+    .ax-btn:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(0,0,0,.34); }
+    .ax-btn .ax-av { width:42px; height:42px; border-radius:50%; background:url(img/marmol-gris-1280.webp) center/cover, #9a9a98; display:flex; align-items:center; justify-content:center;
+      font:700 15px 'Urbanist',sans-serif; color:#111; letter-spacing:.02em; position:relative; }
+    .ax-btn .ax-av::after { content:''; position:absolute; right:1px; bottom:1px; width:10px; height:10px; border-radius:50%; background:#25D366; border:2px solid #111; }
+    .ax-btn .ax-lbl { display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; }
+    .ax-btn .ax-lbl small { font-weight:500; font-size:11px; letter-spacing:.04em; opacity:.65; }
+    .ax-btn[aria-expanded="true"] { opacity:0; pointer-events:none; transform:scale(.9); }
+    .ax-tip { position:fixed; left:28px; bottom:98px; z-index:209; max-width:250px; background:#fff; color:#141414; border:1px solid var(--cream-dark); padding:12px 34px 12px 14px;
+      font:500 13.5px/1.45 'Raleway',sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.12); border-radius:12px 12px 12px 2px; }
+    .ax-tip button { position:absolute; top:4px; right:6px; border:0; background:none; font-size:16px; color:#888; cursor:pointer; padding:4px; }
+    .ax-panel { position:fixed; left:28px; bottom:28px; z-index:220; width:370px; max-width:calc(100vw - 32px); height:560px; max-height:calc(100vh - 56px); max-height:calc(100dvh - 56px);
+      background:#fff; display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,.28); border-radius:14px; overflow:hidden;
+      transform-origin:bottom left; transition:transform .22s cubic-bezier(.2,.8,.2,1), opacity .18s; }
+    .ax-panel[hidden] { display:flex; opacity:0; transform:scale(.92) translateY(12px); pointer-events:none; visibility:hidden; }
+    .ax-head { display:flex; align-items:center; gap:12px; padding:14px 14px 14px 16px; background:#111; color:#fff; }
+    .ax-head .ax-av { width:38px; height:38px; border-radius:50%; background:url(img/marmol-gris-1280.webp) center/cover, #9a9a98; display:flex; align-items:center; justify-content:center; font:700 14px 'Urbanist',sans-serif; color:#111; flex:none; }
+    .ax-head strong { display:block; font:600 15px 'Urbanist',sans-serif; letter-spacing:.02em; }
+    .ax-head div span { display:flex; align-items:center; gap:6px; font:500 11.5px 'Raleway',sans-serif; opacity:.7; }
+    .ax-head div span::before { content:''; width:7px; height:7px; border-radius:50%; background:#25D366; }
+    .ax-x { margin-left:auto; width:34px; height:34px; border:0; background:rgba(255,255,255,.1); color:#fff; border-radius:50%; font-size:16px; cursor:pointer; }
+    .ax-log { flex:1; overflow-y:auto; padding:18px 14px 8px; background:var(--cream); display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain; }
+    .ax-m { max-width:86%; padding:10px 13px; font:500 14px/1.5 'Raleway',sans-serif; white-space:pre-line; word-wrap:break-word; animation:axIn .2s ease-out; }
+    .ax-m.bot { align-self:flex-start; background:#fff; color:#141414; border-radius:4px 14px 14px 14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+    .ax-m.yo { align-self:flex-end; background:#111; color:#fff; border-radius:14px 4px 14px 14px; }
+    .ax-m.typing { color:#888; letter-spacing:.2em; }
+    @keyframes axIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    .ax-opts { display:flex; flex-wrap:wrap; gap:7px; padding:2px 0 4px; }
+    .ax-opts button, .ax-opts a { border:1px solid #111; background:#fff; color:#111; padding:8px 13px; border-radius:20px; font:600 12.5px 'Raleway',sans-serif; cursor:pointer; text-decoration:none; transition:background .15s,color .15s; }
+    .ax-opts button:hover, .ax-opts a:hover { background:#111; color:#fff; }
+    .ax-opts .ax-wa { background:#25D366; border-color:#25D366; color:#fff; display:inline-flex; align-items:center; gap:7px; padding:11px 16px; font-size:13px; }
+    .ax-opts .ax-wa:hover { background:#1fb457; border-color:#1fb457; color:#fff; }
+    .ax-in { display:flex; gap:8px; padding:10px; border-top:1px solid var(--cream-dark); background:#fff; }
+    .ax-in input { flex:1; min-width:0; border:1px solid var(--cream-dark); border-radius:22px; padding:11px 15px; font:500 16px 'Raleway',sans-serif; color:#141414; outline:none; }
+    .ax-in input:focus { border-color:#111; }
+    .ax-in button { width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#111; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .ax-foot { padding:0 12px 8px; background:#fff; font:500 10.5px 'Raleway',sans-serif; color:#999; text-align:center; }
+    @media (max-width:760px){
+      .ax-btn { left:14px; bottom:calc(80px + env(safe-area-inset-bottom)); height:52px; padding:0 8px; }
+      .ax-btn .ax-lbl { display:none; }
+      .ax-btn .ax-av { width:38px; height:38px; }
+      .ax-tip { left:14px; bottom:calc(142px + env(safe-area-inset-bottom)); }
+      .ax-panel { left:0; right:0; bottom:0; width:100%; max-width:none; height:auto; top:max(40px, env(safe-area-inset-top)); max-height:none; border-radius:14px 14px 0 0; }
+      .ax-in { padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion:reduce){ .ax-panel, .ax-m, .ax-btn { transition:none; animation:none; } }
 
     /* ── FOOTER ── */
     footer { background:var(--stone); padding:64px 8vw 40px; }
@@ -400,7 +445,7 @@
     <li><a href="#servicios">Servicios</a></li>
     <li><a href="#portafolio">Portafolio</a></li>
     <li><a href="#obra">Obra</a></li>
-    <li><a href="#home">Home</a></li>
+    <li><a href="#mobiliario">Mobiliario</a></li>
     <li><a href="#cotizador" class="nav-cta">Cotizar</a></li>
   </ul>
 </nav>
@@ -854,21 +899,21 @@
 </section>
 
 <!-- MACRU HOME -->
-<section id="home">
+<section id="mobiliario">
   <div class="home-head">
     <div>
-      <p class="section-eyebrow">MACRU Home</p>
+      <p class="section-eyebrow">MACRU Mobiliario</p>
       <h2 class="section-title">Piedra natural para <em>tu casa</em></h2>
     </div>
     <p class="section-sub">Muebles, mesas, ovalines y lazy susan fabricados en mármol, granito y piedra natural.</p>
   </div>
   <div class="home-grid">
     <article class="home-card" data-lb>
-      <button type="button" class="photo home-cover" data-full="img/g/home-isla.webp" data-gw="750" data-gh="913" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/home-isla.webp" width="591" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/banos-072.webp" data-gw="828" data-gh="1034" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-072.webp" width="577" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/banos-075.webp" data-gw="828" data-gh="815" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-075.webp" width="720" height="709" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/interiores-008.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/interiores-008.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/banos-065.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-065.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-cover" data-full="img/g/home-isla.webp" data-gw="750" data-gh="913" data-cap="Muebles" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Muebles"><img src="img/t/home-isla.webp" width="591" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-072.webp" data-gw="828" data-gh="1034" data-cap="Muebles" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Muebles"><img src="img/t/banos-072.webp" width="577" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-075.webp" data-gw="828" data-gh="815" data-cap="Muebles" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Muebles"><img src="img/t/banos-075.webp" width="720" height="709" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/interiores-008.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Muebles"><img src="img/t/interiores-008.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-065.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Muebles"><img src="img/t/banos-065.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Mobiliario"></button>
       <div class="home-body">
         <h3>Muebles</h3>
         <p>Islas de cocina, muebles de baño y piezas a la medida con cubierta o cuerpo de piedra natural.</p>
@@ -876,8 +921,8 @@
       </div>
     </article>
     <article class="home-card" data-lb>
-      <button type="button" class="photo home-cover" data-full="img/g/interiores-081.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Home" aria-label="Ver fotos de Mesas"><img src="img/t/interiores-081.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Home" aria-label="Ver fotos de Mesas"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Home" style="object-position:50% 45%"></button>
+      <button type="button" class="photo home-cover" data-full="img/g/interiores-081.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Mesas"><img src="img/t/interiores-081.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Mesas"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Mobiliario" style="object-position:50% 45%"></button>
       <div class="home-body">
         <h3>Mesas</h3>
         <p>Mesas de comedor, de terraza y barras altas en mármol y granito.</p>
@@ -885,9 +930,9 @@
       </div>
     </article>
     <article class="home-card" data-lb>
-      <button type="button" class="photo home-cover" data-full="img/g/banos-042.webp" data-gw="1200" data-gh="1600" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-042.webp" width="540" height="720" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/banos-045.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-045.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/banos-052.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-052.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-cover" data-full="img/g/banos-042.webp" data-gw="1200" data-gh="1600" data-cap="Ovalines" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-042.webp" width="540" height="720" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-045.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-045.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-052.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-052.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Mobiliario"></button>
       <div class="home-body">
         <h3>Ovalines</h3>
         <p>Lavabos y ovalines tallados en mármol, sobre cubierta o integrados.</p>
@@ -895,8 +940,8 @@
       </div>
     </article>
     <article class="home-card" data-lb>
-      <button type="button" class="photo home-cover" data-full="img/g/home-lazysusan.webp" data-gw="832" data-gh="672" data-cap="Lazy Susan" data-sub="MACRU Home" aria-label="Ver fotos de Lazy Susan"><img src="img/t/home-lazysusan.webp" width="720" height="582" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Home"></button>
-      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Lazy Susan" data-sub="MACRU Home" aria-label="Ver fotos de Lazy Susan"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Home" style="object-position:50% 45%"></button>
+      <button type="button" class="photo home-cover" data-full="img/g/home-lazysusan.webp" data-gw="832" data-gh="672" data-cap="Lazy Susan" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Lazy Susan"><img src="img/t/home-lazysusan.webp" width="720" height="582" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Mobiliario"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Lazy Susan" data-sub="MACRU Mobiliario" aria-label="Ver fotos de Lazy Susan"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Mobiliario" style="object-position:50% 45%"></button>
       <div class="home-body">
         <h3>Lazy Susan</h3>
         <p>Bases giratorias de piedra para mesa de comedor o de exterior.</p>
@@ -926,7 +971,7 @@
     <div>
       <p class="footer-col-title">Empresa</p>
       <ul class="footer-links">
-        <li><a href="#home">MACRU Home</a></li>
+        <li><a href="#mobiliario">Mobiliario</a></li>
         <li><a href="#portafolio">Portafolio</a></li>
         <li><a href="#obra">Proceso de obra</a></li>
             <li><a href="#proceso">Nuestro proceso</a></li>
@@ -948,12 +993,26 @@
   </div>
 </footer>
 
-<!-- WhatsApp Float -->
-<a href="https://wa.me/527225126855?text=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20de%20m%C3%A1rmol" target="_blank" class="wa-float" aria-label="WhatsApp">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-  </svg>
-</a>
+
+<!-- ASISTENTE WEB -->
+<button type="button" class="ax-btn" id="axBtn" aria-controls="axPanel" aria-expanded="false" aria-label="Abrir asistente de MACRU">
+  <span class="ax-av" aria-hidden="true">M</span>
+  <span class="ax-lbl">Asistente MACRU<small>Cotiza en 1 minuto</small></span>
+</button>
+<div class="ax-tip" id="axTip" hidden>Hola, ¿tienes un proyecto en mármol o piedra? Te ayudo a cotizarlo.<button type="button" aria-label="Cerrar">×</button></div>
+<div class="ax-panel" id="axPanel" role="dialog" aria-label="Asistente de MACRU" hidden>
+  <div class="ax-head">
+    <span class="ax-av" aria-hidden="true">M</span>
+    <div><strong>Asistente MACRU</strong><span>En línea · responde al instante</span></div>
+    <button type="button" class="ax-x" id="axX" aria-label="Cerrar asistente">✕</button>
+  </div>
+  <div class="ax-log" id="axLog" aria-live="polite"></div>
+  <form class="ax-in" id="axForm" autocomplete="on">
+    <input id="axTxt" type="text" maxlength="400" placeholder="Escribe tu pregunta…" aria-label="Escribe tu mensaje">
+    <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button>
+  </form>
+  <p class="ax-foot">Tu solicitud llega directo a MACRU por WhatsApp</p>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galería de fotos" hidden>
@@ -1037,7 +1096,7 @@
 
 <nav class="mbar" aria-label="Acciones rápidas">
   <a class="c" href="#cotizador">Cotizar</a>
-  <a class="w" href="https://wa.me/527225126855?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20MACRU" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.96 9.96 0 0012.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm5.8 14.2c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.05.28-3.53-.74-2.98-1.23-4.9-4.24-5.05-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.46.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.02.66.5.24.55.8 1.9.87 2.04.07.14.12.3.02.5-.1.2-.15.32-.3.5-.15.17-.3.38-.44.5-.15.15-.3.3-.13.6.17.3.75 1.24 1.62 2.01 1.1 1 2.03 1.3 2.33 1.45.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.94.3.15.5.22.57.35.07.13.07.75-.17 1.42z"/></svg> WhatsApp</a>
+  <a class="w" href="#asistente" data-ax-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg> Asesor</a>
 </nav>
 <script src="cotizador-config.js"></script>
 <script src="firebase-config.js"></script>
@@ -1272,6 +1331,178 @@
 
   drawOpts(); setQtyUI(); draw();
   document.addEventListener('DOMContentLoaded', function () { drawOpts(); draw(); }); // socio.js (defer) ya cargó
+})();
+</script>
+<script>
+/* ── Asistente web MACRU ──
+   Guía al cliente (servicio → etapa → zona → nombre → WhatsApp), guarda la solicitud (canal "chatbot")
+   y abre WhatsApp con el resumen. Las preguntas libres se responden con IA si la función
+   /.netlify/functions/asistente está configurada (ANTHROPIC_API_KEY); si no, con respuestas base. */
+(function () {
+  var WA = '527225126855';
+  var btn = document.getElementById('axBtn'), panel = document.getElementById('axPanel'), log = document.getElementById('axLog');
+  var form = document.getElementById('axForm'), txt = document.getElementById('axTxt'), tip = document.getElementById('axTip');
+  if (!btn || !panel) return;
+
+  var SERVICIOS = ['Baño o lavabo', 'Cocina o cubierta', 'Fachada', 'Escalera', 'Pisos y muros', 'Mobiliario a medida', 'Otro proyecto'];
+  var d = { servicio: '', etapa: '', zona: '', nombre: '', telefono: '', detalle: '' };
+  var paso = '', iniciado = false, historial = [], iaOk = true, guardado = false, ocupado = false;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function bajar() { log.scrollTop = log.scrollHeight; }
+  function bot(t) { historial.push({ rol: 'asistente', texto: t }); log.appendChild(el('div', 'ax-m bot', t)); bajar(); }
+  function yo(t) { historial.push({ rol: 'cliente', texto: t }); log.appendChild(el('div', 'ax-m yo', t)); bajar(); }
+  function quitarOpts() { var o = log.querySelectorAll('.ax-opts'); for (var i = 0; i < o.length; i++) o[i].remove(); }
+  function opts(lista) {
+    quitarOpts();
+    var box = el('div', 'ax-opts');
+    lista.forEach(function (o) {
+      if (o.nodo) { box.appendChild(o.nodo); return; }
+      var b = el('button', '', o.t); b.type = 'button';
+      b.addEventListener('click', function () { if (ocupado) return; quitarOpts(); yo(o.t); o.f(o.t); });
+      box.appendChild(b);
+    });
+    log.appendChild(box); bajar();
+  }
+  function escribiendo(ms, f) {
+    ocupado = true;
+    var t = el('div', 'ax-m bot typing', '•••'); log.appendChild(t); bajar();
+    setTimeout(function () { t.remove(); ocupado = false; f(); }, ms);
+  }
+  function placeholder(p) { txt.placeholder = p; txt.type = paso === 'telefono' ? 'tel' : 'text'; txt.inputMode = paso === 'telefono' ? 'tel' : 'text'; }
+
+  /* ── Pasos ── */
+  function pServicio() {
+    paso = 'servicio'; placeholder('O escribe tu pregunta…');
+    bot('Hola, soy el asistente de MACRU. Te ayudo a cotizar tu proyecto en mármol, granito o piedra natural.\n¿Qué te gustaría hacer?');
+    opts(SERVICIOS.map(function (s) { return { t: s, f: function () { d.servicio = s; escribiendo(500, pEtapa); } }; }));
+  }
+  function pEtapa() {
+    paso = 'etapa'; placeholder('O escribe tu pregunta…');
+    var intro = d.servicio === 'Mobiliario a medida' ? 'Excelente, hacemos mesas, ovalines, lazy susan, cubos e islas a medida.' :
+                d.servicio === 'Otro proyecto' ? 'Perfecto, cuéntame más en un momento.' : 'Muy bien, ' + d.servicio.toLowerCase() + ' es de lo que más hacemos.';
+    bot(intro + '\n¿Para cuándo lo necesitas?');
+    opts(['Lo antes posible', 'En 1 a 3 meses', 'Solo estoy cotizando'].map(function (s) { return { t: s, f: function () { d.etapa = s; escribiendo(500, pDetalle); } }; }));
+  }
+  function pDetalle() {
+    paso = 'detalle'; placeholder('Ej. baño de 2 × 1.5 m, mármol blanco');
+    bot('Si tienes medidas aproximadas o el material que te gusta, escríbelo aquí. Si no, puedes saltar este paso.');
+    opts([{ t: 'Saltar', f: function () { escribiendo(400, pZona); } }]);
+  }
+  function pZona() {
+    paso = 'zona'; placeholder('Escribe tu ciudad o colonia');
+    bot('¿En qué ciudad o zona es la obra?');
+    opts(['Toluca', 'Metepec', 'CDMX', 'Otra zona'].map(function (s) {
+      return { t: s, f: function () { if (s === 'Otra zona') { bot('Escríbela, por favor.'); txt.focus(); return; } d.zona = s; escribiendo(400, pNombre); } };
+    }));
+  }
+  function pNombre() { paso = 'nombre'; placeholder('Tu nombre'); quitarOpts(); bot('¿Cómo te llamas?'); txt.focus(); }
+  function pTelefono() { paso = 'telefono'; placeholder('10 dígitos'); bot('Gracias, ' + d.nombre.split(' ')[0] + '. ¿A qué número de WhatsApp te contactamos?'); txt.focus(); }
+  function resumen() {
+    var ref = window.macruRef && window.macruRef();
+    return 'Hola MACRU, quiero cotizar un proyecto.\n' +
+      '• Servicio: ' + d.servicio + '\n' +
+      '• Para cuándo: ' + d.etapa + '\n' +
+      (d.detalle ? '• Detalles: ' + d.detalle + '\n' : '') +
+      '• Zona: ' + d.zona + '\n' +
+      '• Nombre: ' + d.nombre + '\n' +
+      '• WhatsApp: ' + d.telefono +
+      (ref ? '\n\nReferido por: ' + ref.nombre : '');
+  }
+  function pFinal() {
+    paso = 'final'; placeholder('¿Alguna otra pregunta?');
+    bot('Listo. Este es tu resumen:\n\n' + resumen().replace(/^Hola MACRU, quiero cotizar un proyecto\.\n/, '').replace(/\n\nReferido por:.*$/, '') +
+        '\n\nToca "Enviar por WhatsApp" y un asesor de MACRU te responde con tu cotización. Si puedes, manda también fotos del espacio.');
+    var a = el('a', 'ax-wa');
+    a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(resumen());
+    a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.96 9.96 0 0012.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2z"/></svg>Enviar por WhatsApp';
+    a.addEventListener('click', guardar);
+    var ag = el('button', '', 'Prefiero agendar visita'); ag.type = 'button';
+    ag.addEventListener('click', function () { cerrar(); location.hash = '#cotizador'; });
+    var ed = el('button', '', 'Corregir datos'); ed.type = 'button';
+    ed.addEventListener('click', function () { quitarOpts(); d.detalle = ''; escribiendo(300, pServicio); });
+    opts([{ nodo: a }, { nodo: ag }, { nodo: ed }]);
+  }
+  function guardar() {
+    if (guardado || !window.macruSaveLead) return;
+    guardado = true;
+    window.macruSaveLead({
+      canal: 'chatbot', nombre: d.nombre, telefono: d.telefono, email: '', servicio: d.servicio,
+      mensaje: 'Para cuándo: ' + d.etapa + '\nZona: ' + d.zona + (d.detalle ? '\nDetalles: ' + d.detalle : ''),
+      origen: location.pathname + ' · asistente'
+    }).catch(function () { guardado = false; });
+  }
+
+  /* ── Preguntas libres ── */
+  var BASE = [
+    [/precio|cu[aá]nto|cuesta|costo|cotiz/i, 'El precio depende de las medidas, el material y el acabado. La cotización es sin costo: con medidas aproximadas y unas fotos te mandamos un estimado por WhatsApp.'],
+    [/material|m[aá]rmol|granito|cuarzo|piedra|travertino|onix|[oó]nix/i, 'Trabajamos mármol, granito, cuarzo, travertino y otras piedras naturales. Un asesor te muestra opciones según tu proyecto y presupuesto.'],
+    [/tiempo|tarda|d[ií]as|semanas|entrega/i, 'El tiempo depende del tamaño del proyecto y del material. Al cotizar te damos fechas claras de fabricación e instalación.'],
+    [/zona|d[oó]nde|ciudad|toluca|metepec|cdmx|foraneo|for[aá]neo/i, 'Estamos en Toluca y atendemos Metepec, el Valle de Toluca y CDMX. Para otras zonas, cuéntanos dónde es la obra y lo revisamos.'],
+    [/visita|medir|medici[oó]n|agendar/i, 'Sí hacemos visita para tomar medidas. Puedes agendarla desde el cotizador o pedirla por WhatsApp.'],
+    [/mesa|ovalin|ovalín|lazy|mueble|mobiliario|isla|cubo/i, 'Fabricamos mobiliario a medida en piedra natural: mesas, comedores, ovalines, lazy susan, cubos e islas.']
+  ];
+  function respuestaBase(q) {
+    for (var i = 0; i < BASE.length; i++) if (BASE[i][0].test(q)) return BASE[i][1];
+    return 'Buena pregunta. Un asesor de MACRU te la responde por WhatsApp con gusto.';
+  }
+  function retomar() {
+    if (paso === 'servicio') opts(SERVICIOS.map(function (s) { return { t: s, f: function () { d.servicio = s; escribiendo(500, pEtapa); } }; }));
+    else if (paso === 'etapa') { bot('¿Para cuándo lo necesitas?'); opts(['Lo antes posible', 'En 1 a 3 meses', 'Solo estoy cotizando'].map(function (s) { return { t: s, f: function () { d.etapa = s; escribiendo(500, pDetalle); } }; })); }
+  }
+  function preguntar(q) {
+    ocupado = true;
+    var t = el('div', 'ax-m bot typing', '•••'); log.appendChild(t); bajar();
+    function fin(r) { t.remove(); ocupado = false; bot(r); if (paso === 'servicio' || paso === 'etapa') retomar(); }
+    if (!iaOk || !window.fetch) { setTimeout(function () { fin(respuestaBase(q)); }, 600); return; }
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 11000);
+    fetch('/.netlify/functions/asistente', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ mensajes: historial.slice(-12) })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { clearTimeout(to); if (j && j.ok && j.texto) fin(j.texto); else { if (j && j.error && j.error.code === 'sin_ia') iaOk = false; fin(respuestaBase(q)); } })
+      .catch(function () { clearTimeout(to); iaOk = false; fin(respuestaBase(q)); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = txt.value.trim();
+    if (!v || ocupado) return;
+    txt.value = '';
+    if (paso === 'detalle') { quitarOpts(); yo(v); d.detalle = v.slice(0, 400); escribiendo(400, pZona); return; }
+    if (paso === 'zona') { quitarOpts(); yo(v); d.zona = v.slice(0, 80); escribiendo(400, pNombre); return; }
+    if (paso === 'nombre') {
+      yo(v);
+      if (v.length < 2) { bot('¿Me compartes tu nombre, por favor?'); return; }
+      d.nombre = v.slice(0, 80); escribiendo(400, pTelefono); return;
+    }
+    if (paso === 'telefono') {
+      yo(v);
+      var dig = v.replace(/\D/g, '');
+      if (dig.length < 10 || dig.length > 13) { bot('Ese número no parece completo. Escríbelo con 10 dígitos, por ejemplo 722 123 4567.'); return; }
+      d.telefono = dig.length === 10 ? dig : '+' + dig; escribiendo(500, pFinal); return;
+    }
+    yo(v); preguntar(v);
+  });
+
+  function abrir() {
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); tip.hidden = true;
+    try { sessionStorage.setItem('ax_visto', '1'); } catch (e) {}
+    if (!iniciado) { iniciado = true; escribiendo(450, pServicio); }
+    if (window.matchMedia('(min-width:761px)').matches) setTimeout(function () { txt.focus({ preventScroll: true }); }, 250);
+  }
+  function cerrar() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); }
+  btn.addEventListener('click', abrir);
+  document.getElementById('axX').addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) cerrar(); });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-ax-open]'); if (a) { e.preventDefault(); abrir(); } });
+  tip.querySelector('button').addEventListener('click', function () { tip.hidden = true; try { sessionStorage.setItem('ax_visto', '1'); } catch (e) {} });
+  tip.addEventListener('click', function (e) { if (e.target === tip) abrir(); });
+
+  var visto = false; try { visto = sessionStorage.getItem('ax_visto') === '1'; } catch (e) {}
+  if (!visto) setTimeout(function () { if (panel.hidden) tip.hidden = false; }, 6000);
 })();
 </script>
 </body>

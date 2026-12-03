@@ -298,7 +298,7 @@ var FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-var CANALES = { formulario: 'Formulario', whatsapp: 'WhatsApp', chatbot: 'Chatbot', instagram: 'Instagram', facebook: 'Facebook', llamada: 'Llamada', otro: 'Otro' };
+var CANALES = { formulario: 'Formulario', whatsapp: 'WhatsApp', chatbot: 'Asistente web', instagram: 'Instagram', facebook: 'Facebook', llamada: 'Llamada', otro: 'Otro' };
 var ESTADOS = { nuevo: 'Nuevo', en_proceso: 'En proceso', cotizado: 'Cotizado', cerrado: 'Cerrado' };
 var SOCIOS = { casareal: 'CASA REAL' }; // mismo listado que socio.js
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
