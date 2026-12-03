@@ -1,0 +1,12 @@
+{
+  "name": "macru-sitio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio de MACRU Construcciones con bandeja unificada (formulario, WhatsApp, Instagram y Facebook).",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

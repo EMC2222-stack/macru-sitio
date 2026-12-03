@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// Reglas de MACRU.
+// Firebase Console → Firestore Database → Reglas → pegar este archivo → Publicar.
+//
+// Qué permiten:
+//  • Cualquier visitante del sitio puede CREAR un mensaje con el formato exacto del formulario
+//    (campos y tamaños limitados, estado "nuevo", sin leer). No puede leer, editar ni borrar nada.
+//  • Solo los correos de la lista de abajo pueden leer, editar, borrar y crear contactos manuales.
+//  • Las conversaciones de WhatsApp / Instagram / Facebook (ids wa_, ig_, fb_ y su subcolección "hilo")
+//    las escribe únicamente el servidor (Netlify Functions con cuenta de servicio, que no pasa por estas reglas).
+//    El administrador solo las lee y las borra.
+//  • Socios (tiendas): cada solicitud que llega por un socio trae el campo "ref" (ej. "casareal").
+//    El socio entra a /socios.html y SOLO puede leer las solicitudes con su ref. No puede editar nada.
+//    Para dar de alta un socio: crea en la colección "socios" un documento cuyo ID sea su correo
+//    en minúsculas, con los campos  ref: "casareal"   nombre: "CASA REAL"   comision: 10
+//    (y crea su usuario en Authentication con ese mismo correo).
+//
+// Usa el MISMO correo aquí y en la variable ADMIN_EMAILS de Netlify.
+//
+// Importante: crea primero al administrador en Authentication → Usuarios → Agregar usuario,
+// y escribe su correo en MINÚSCULAS en la lista.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'CORREO_DEL_CLIENTE@gmail.com'
+        ];
+    }
+
+    function socioRef() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/socios/$(request.auth.token.email))
+        ? get(/databases/$(database)/documents/socios/$(request.auth.token.email)).data.ref
+        : null;
+    }
+
+    function text(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    function validLead(d) {
+      return d.keys().hasOnly(['canal', 'nombre', 'telefono', 'email', 'servicio', 'mensaje', 'estado', 'leido', 'creado', 'origen', 'ref'])
+        && d.keys().hasAll(['canal', 'nombre', 'telefono', 'email', 'servicio', 'mensaje', 'estado', 'leido', 'creado', 'origen'])
+        && d.canal in ['formulario', 'whatsapp', 'chatbot']
+        && text(d.nombre, 100) && d.nombre.size() >= 2
+        && text(d.telefono, 30) && d.telefono.size() >= 10
+        && text(d.email, 120)
+        && text(d.servicio, 80)
+        && text(d.mensaje, 2000)
+        && text(d.origen, 200)
+        && d.estado == 'nuevo'
+        && d.leido == false
+        && d.creado == request.time
+        && (!('ref' in d) || (d.ref is string && d.ref.matches('^[a-z0-9-]{2,30}$')));
+    }
+
+    match /mensajes/{id} {
+      // Los ids wa_ / ig_ / fb_ son de conversaciones de WhatsApp, Instagram y Facebook:
+      // los crea solo el servidor (webhook), nadie desde el sitio público.
+      allow create: if isAdmin() || (validLead(request.resource.data) && !id.matches('(wa|ig|fb)_.*'));
+      allow read: if isAdmin() || (socioRef() != null && resource.data.get('ref', '') == socioRef());
+      allow update, delete: if isAdmin();
+
+      // Mensajes de cada conversación. Solo los escribe el servidor (webhook / envío);
+      // el administrador puede leerlos y borrarlos (al eliminar una conversación).
+      match /hilo/{mid} {
+        allow read, delete: if isAdmin();
+        allow create, update: if false;
+      }
+    }
+
+    // Socios: cada socio lee solo su propia ficha; solo el administrador la crea o edita.
+    match /socios/{correo} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == correo);
+      allow write: if isAdmin();
+    }
+  }
+}

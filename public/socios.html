@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de socios · MACRU</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#141414; --stone:#3A3C40; --muted:#6B6D70; --line:#E2E2E1; --bg:#F1F1F0; --white:#fff; --ok:#2F7A4B; --err:#A83A2E; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Raleway',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  h1,h2,h3,.num{font-family:'Urbanist',sans-serif}
+  .screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--stone) url('img/marmol-gris-1280.webp') center/cover}
+  .card{background:var(--white);width:min(420px,100%);padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .brand{font-family:'Urbanist',sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;margin-bottom:6px}
+  .card p.sub{color:var(--muted);margin-bottom:22px}
+  label{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  input{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--bg);border-radius:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:0;border-radius:2px;background:var(--ink);color:#fff;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.full{width:100%;margin-top:20px}
+  .msg{margin-top:14px;font-size:13px;color:var(--err)}
+  header{background:var(--stone);color:#fff;padding:0 4vw;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header .brand{margin:0}
+  header .who{font-size:12.5px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:14px}
+  header .btn.line{color:#fff;border-color:rgba(255,255,255,.3);padding:8px 12px}
+  main{max-width:1180px;margin:0 auto;padding:32px 4vw 60px}
+  .title{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+  .title h1{font-size:30px;font-weight:700}
+  .title p{color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+  .kpi{background:var(--white);border:1px solid var(--line);padding:18px 18px 16px}
+  .kpi .lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .kpi .num{font-size:28px;font-weight:700;margin-top:4px}
+  .kpi.dark{background:var(--ink);color:#fff;border-color:var(--ink)} .kpi.dark .lbl{color:rgba(255,255,255,.6)}
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+  .box{background:var(--white);border:1px solid var(--line)}
+  .box h2{font-size:17px;font-weight:600;padding:16px 18px;border-bottom:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}
+  th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#FAFAFA}
+  td.r,th.r{text-align:right}
+  .est{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 8px;border-radius:20px;background:var(--bg)}
+  .est[data-e="cerrado"]{background:#E3F1E8;color:var(--ok)} .est[data-e="cotizado"]{background:#ECEAF6;color:#5A4A8A}
+  .est[data-e="en_proceso"]{background:#E6EEF5;color:#2F5677}
+  .muted{color:var(--muted)}
+  .empty{padding:40px 18px;text-align:center;color:var(--muted)}
+  .share{padding:18px}
+  .share p{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .link{display:flex;gap:6px;margin-bottom:16px}
+  .link input{font-size:12.5px;padding:10px}
+  #qr{display:flex;justify-content:center;padding:8px 0 4px}
+  #qr img,#qr canvas{width:180px;height:180px}
+  .note{font-size:12px;color:var(--muted);padding:0 18px 18px}
+  .demo{background:#FFF7E0;border:1px solid #F0DFA8;padding:10px 14px;margin-bottom:18px;font-size:13px}
+  @media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+  @media(max-width:640px){th.h,td.h{display:none} th,td{padding:10px 12px}}
+</style>
+</head>
+<body>
+
+<div class="screen" id="login" hidden>
+  <form class="card" id="loginForm">
+    <p class="brand">MACRU · Socios</p>
+    <p class="sub">Consulta tus clientes referidos y tus comisiones.</p>
+    <label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn full" type="submit">Entrar</button>
+    <p class="msg" id="loginMsg" hidden></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><p class="brand">MACRU · Socios</p><div class="who"><span id="who"></span><button class="btn line" id="out">Salir</button></div></header>
+  <main>
+    <p class="demo" id="demo" hidden>Vista de ejemplo con datos ficticios. Entra con tu correo para ver tus clientes reales.</p>
+    <div class="title"><div><h1 id="socioName">—</h1><p>Clientes que llegaron a MACRU por tu tienda.</p></div><p class="muted" id="upd"></p></div>
+    <div class="kpis">
+      <div class="kpi"><p class="lbl">Clientes referidos</p><p class="num" id="kTot">0</p></div>
+      <div class="kpi"><p class="lbl">En seguimiento</p><p class="num" id="kProc">0</p></div>
+      <div class="kpi"><p class="lbl">Ventas cerradas</p><p class="num" id="kCer">0</p></div>
+      <div class="kpi"><p class="lbl">Monto vendido</p><p class="num" id="kMonto">$0</p></div>
+      <div class="kpi dark"><p class="lbl" id="kComLbl">Tu comisión</p><p class="num" id="kCom">$0</p></div>
+    </div>
+    <div class="grid">
+      <section class="box"><h2>Tus clientes</h2>
+        <table><thead><tr><th>Fecha</th><th>Cliente</th><th class="h">Proyecto</th><th>Estado</th><th class="r h">Venta</th><th class="r">Comisión</th></tr></thead><tbody id="rows"></tbody></table>
+        <p class="empty" id="empty" hidden>Aún no hay clientes referidos. Comparte tu link o tu código QR.</p>
+      </section>
+      <aside class="box"><h2>Comparte MACRU</h2>
+        <div class="share">
+          <p>Todo cliente que entre por este link o el QR queda registrado como tuyo durante 60 días.</p>
+          <div class="link"><input id="lnk" readonly aria-label="Tu link"><button class="btn" id="copy" type="button">Copiar</button></div>
+          <div id="qr" aria-label="Código QR de tu link"></div>
+          <p style="text-align:center;margin-top:10px"><button class="btn line" id="dlqr" type="button">Descargar QR</button></p>
+        </div>
+        <p class="note">La comisión se calcula sobre el monto de venta que MACRU registra al cerrar cada trabajo.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  var SITIO = 'https://macrumx.netlify.app/';
+  var ESTADOS = { nuevo: 'Nuevo', en_proceso: 'En proceso', cotizado: 'Cotizado', cerrado: 'Cerrado' };
+  var FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var $ = function (id) { return document.getElementById(id); };
+  var mxn = function (n) { return '$' + Math.round(n || 0).toLocaleString('es-MX'); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fecha = function (ms) { return ms ? new Date(ms).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'; };
+
+  function pinta(socio, lista) {
+    $('socioName').textContent = socio.nombre || socio.ref;
+    var pct = Number(socio.comision) || 0;
+    $('kComLbl').textContent = 'Tu comisión' + (pct ? ' (' + pct + '%)' : '');
+    lista.sort(function (a, b) { return b.ts - a.ts; });
+    var cer = lista.filter(function (m) { return m.estado === 'cerrado'; });
+    var monto = cer.reduce(function (s, m) { return s + (Number(m.montoVenta) || 0); }, 0);
+    $('kTot').textContent = lista.length;
+    $('kProc').textContent = lista.length - cer.length;
+    $('kCer').textContent = cer.length;
+    $('kMonto').textContent = mxn(monto);
+    $('kCom').textContent = mxn(monto * pct / 100);
+    $('rows').innerHTML = lista.map(function (m) {
+      var v = m.estado === 'cerrado' && m.montoVenta ? Number(m.montoVenta) : 0;
+      return '<tr><td>' + fecha(m.ts) + '</td><td>' + esc(m.nombre || '—') + '</td><td class="h">' + esc(m.servicio || '—') + '</td>' +
+        '<td><span class="est" data-e="' + esc(m.estado) + '">' + esc(ESTADOS[m.estado] || 'Nuevo') + '</span></td>' +
+        '<td class="r h">' + (v ? mxn(v) : '<span class="muted">—</span>') + '</td><td class="r">' + (v ? mxn(v * pct / 100) : '<span class="muted">—</span>') + '</td></tr>';
+    }).join('');
+    $('empty').hidden = lista.length > 0;
+    $('upd').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    var link = SITIO + '?ref=' + encodeURIComponent(socio.ref);
+    $('lnk').value = link;
+    $('qr').innerHTML = '';
+    if (window.QRCode) new QRCode($('qr'), { text: link, width: 360, height: 360, correctLevel: QRCode.CorrectLevel.M });
+    $('app').hidden = false; $('login').hidden = true;
+  }
+
+  $('copy').onclick = function () { $('lnk').select(); try { navigator.clipboard.writeText($('lnk').value); } catch (e) { document.execCommand('copy'); } this.textContent = 'Copiado'; var b = this; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+  $('dlqr').onclick = function () {
+    var c = $('qr').querySelector('canvas'), i = $('qr').querySelector('img');
+    var a = document.createElement('a'); a.download = 'qr-macru-' + ($('socioName').textContent || 'socio').toLowerCase().replace(/\s+/g, '-') + '.png';
+    a.href = c ? c.toDataURL('image/png') : i.src; a.click();
+  };
+
+  if (/[?&]demo=1/.test(location.search)) {
+    $('demo').hidden = false; $('who').textContent = 'demo'; $('out').hidden = true;
+    var d = 864e5, now = Date.now();
+    pinta({ ref: 'casareal', nombre: 'CASA REAL', comision: 10 }, [
+      { ts: now - 2 * 36e5, nombre: 'Laura Hernández', servicio: 'Cotizador · Piso', estado: 'nuevo' },
+      { ts: now - 1 * d, nombre: 'Familia Ortega', servicio: 'Visita de medición · Baño completo', estado: 'en_proceso' },
+      { ts: now - 5 * d, nombre: 'Arq. Mauricio Reyes', servicio: 'Cotizador · Fachada', estado: 'cotizado' },
+      { ts: now - 12 * d, nombre: 'Patricia Montes', servicio: 'Cotizador · Cubierta de cocina', estado: 'cerrado', montoVenta: 48500 },
+      { ts: now - 20 * d, nombre: 'Jorge Becerril', servicio: 'Visita de medición · Piso', estado: 'cerrado', montoVenta: 72300 }
+    ]);
+    return;
+  }
+
+  var cfg = window.MACRU_FIREBASE;
+  Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js')]).then(function (m) {
+    var app = m[0].initializeApp(cfg, 'macru-socios'), A = m[1], F = m[2];
+    var auth = A.getAuth(app), db = F.getFirestore(app), unsub = null;
+    A.onAuthStateChanged(auth, function (u) {
+      if (unsub) { unsub(); unsub = null; }
+      if (!u) { $('app').hidden = true; $('login').hidden = false; return; }
+      $('who').textContent = u.email;
+      F.getDoc(F.doc(db, 'socios', u.email.toLowerCase())).then(function (s) {
+        if (!s.exists() || !s.data().ref) throw new Error('nosocio');
+        var socio = s.data();
+        unsub = F.onSnapshot(F.query(F.collection(db, 'mensajes'), F.where('ref', '==', socio.ref), F.limit(500)), function (snap) {
+          pinta(socio, snap.docs.map(function (x) {
+            var v = x.data({ serverTimestamps: 'estimate' });
+            return { ts: v.creado && v.creado.toMillis ? v.creado.toMillis() : 0, nombre: v.nombre, servicio: v.servicio, estado: v.estado || 'nuevo', montoVenta: v.montoVenta };
+          }));
+        }, function () { err('No se pudieron leer tus clientes. Avisa a MACRU.'); });
+      }).catch(function () { A.signOut(auth); err('Esta cuenta no está registrada como socio. Pide a MACRU que te dé de alta.'); });
+    });
+    $('loginForm').onsubmit = function (e) {
+      e.preventDefault(); $('loginMsg').hidden = true;
+      A.signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value).catch(function () { err('Correo o contraseña incorrectos.'); });
+    };
+    $('out').onclick = function () { A.signOut(auth); };
+  }).catch(function () { err('No se pudo conectar. Revisa tu internet.'); $('login').hidden = false; });
+  function err(t) { $('login').hidden = false; $('app').hidden = true; $('loginMsg').textContent = t; $('loginMsg').hidden = false; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACRU Construcciones — Mármol y Acabados</title>
+<meta name="description" content="MACRU Construcciones: instalación de mármol, granito, pisos, baños, cocinas, fachadas y escaleras. Cotiza tu proyecto en línea en 1 minuto.">
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --stone: #3A3C40;
+      --stone-mid: #5E6166;
+      --stone-light: #8F9297;
+      --cream: #F1F1F0;
+      --cream-dark: #E2E2E1;
+      --gold: #111111;
+      --gold-light: #FFFFFF;
+      --white: #FFFFFF;
+      --text: #141414;
+      --text-muted: #696B6F;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+    /* fondos oscuros: acentos en blanco */
+    nav, .hero, #servicios, #obra, footer, .lb { --gold:#FFFFFF; --gold-light:#FFFFFF; }
+    .hero .btn-primary, nav .nav-cta { background:#fff; color:#111 !important; }
+    .hero .btn-primary:hover, nav .nav-cta:hover { background:#D9D9D9 !important; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      background: rgba(42,44,47,0.96);
+      border-bottom: 1px solid rgba(150,152,156,0.25);
+    }
+    .nav-logo { font-family:'Urbanist',sans-serif; font-size:22px; font-weight:700; color:var(--gold-light); letter-spacing:.04em; text-decoration:none; }
+    .nav-logo span { color:#fff; }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.72); text-decoration:none; transition:color .25s; }
+    .nav-links a:hover { color:var(--gold-light); }
+    .nav-cta { background:var(--gold); color:#fff !important; padding:9px 22px; border-radius:2px; }
+    .nav-cta:hover { background:var(--gold-light) !important; }
+
+    /* ── MARBLE SWATCHES (CSS) ── */
+    .marble-carrara {
+      background: #f0eee8;
+      background-image:
+        repeating-linear-gradient(112deg, transparent 0px, transparent 18px, rgba(160,152,140,.18) 18px, rgba(160,152,140,.18) 19px),
+        repeating-linear-gradient(78deg, transparent 0px, transparent 28px, rgba(130,122,112,.10) 28px, rgba(130,122,112,.10) 29px);
+    }
+    .marble-calacatta {
+      background: #f4f2ec;
+      background-image:
+        repeating-linear-gradient(105deg, transparent 0, transparent 22px, rgba(190,160,80,.22) 22px, rgba(190,160,80,.22) 23px),
+        repeating-linear-gradient(68deg, transparent 0, transparent 35px, rgba(160,140,60,.12) 35px, rgba(160,140,60,.12) 36px);
+    }
+    .marble-negro {
+      background: #1a1a1e;
+      background-image:
+        repeating-linear-gradient(98deg, transparent 0, transparent 20px, rgba(255,255,255,.10) 20px, rgba(255,255,255,.10) 21px),
+        repeating-linear-gradient(55deg, transparent 0, transparent 30px, rgba(255,255,255,.06) 30px, rgba(255,255,255,.06) 31px);
+    }
+    .marble-granito {
+      background: #3d3530;
+      background-image: radial-gradient(circle at 20% 40%, rgba(200,180,140,.15) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(240,220,180,.12) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(180,160,120,.18) 1px, transparent 1px);
+      background-size: 8px 8px, 12px 12px, 6px 6px;
+    }
+    .marble-cuarzo {
+      background: #eeeae2;
+      background-image:
+        repeating-linear-gradient(88deg, transparent 0, transparent 40px, rgba(140,130,110,.08) 40px, rgba(140,130,110,.08) 41px),
+        repeating-linear-gradient(170deg, transparent 0, transparent 60px, rgba(160,148,128,.07) 60px, rgba(160,148,128,.07) 61px);
+    }
+    .marble-porcelanato {
+      background: #d8d2c4;
+      background-image:
+        repeating-linear-gradient(92deg, transparent 0, transparent 50px, rgba(100,90,70,.12) 50px, rgba(100,90,70,.12) 51px),
+        repeating-linear-gradient(182deg, transparent 0, transparent 50px, rgba(100,90,70,.12) 50px, rgba(100,90,70,.12) 51px);
+    }
+
+    /* Gallery item CSS backgrounds */
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display:flex; align-items:flex-end; padding:0 8vw 80px;
+      position:relative; overflow:hidden;
+      background:#6E7074 url('img/marmol-gris.webp') center/cover no-repeat;
+    }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(20,21,23,.72) 0%,rgba(20,21,23,.22) 45%,rgba(20,21,23,0) 75%),linear-gradient(to right,rgba(20,21,23,.38) 0%,rgba(20,21,23,0) 55%); }
+    @media (max-width:760px){ .hero { background-image:url('img/marmol-gris-1280.webp'); } }
+    .hero-content { position:relative; max-width:760px; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:12px; font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:28px; }
+    .hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+    .hero h1 { text-shadow:0 2px 24px rgba(0,0,0,.35); font-family:'Urbanist',sans-serif; font-size:clamp(46px,6.5vw,82px); font-weight:700; line-height:1.08; color:#fff; margin-bottom:28px; }
+    .hero h1 em { font-style:italic; color:var(--gold-light); }
+    .hero-sub { font-size:17px; font-weight:400; line-height:1.7; color:rgba(255,255,255,.82); max-width:520px; margin-bottom:48px; }
+    .hero-actions { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+    .btn-primary { background:var(--gold); color:#fff; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:15px 36px; border:none; border-radius:2px; cursor:pointer; text-decoration:none; display:inline-block; transition:background .25s,transform .15s; }
+    .btn-primary:hover { background:var(--stone-mid); transform:translateY(-1px); }
+    .btn-outline { color:rgba(255,255,255,.8); font-size:13px; font-weight:500; letter-spacing:.06em; text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:15px 0; border-bottom:1px solid rgba(255,255,255,.25); transition:color .25s,border-color .25s; }
+    .btn-outline:hover { color:var(--gold-light); border-color:var(--gold-light); }
+    .hero-stats { position:absolute; right:8vw; bottom:80px; display:flex; flex-direction:column; gap:28px; align-items:flex-end; }
+    .stat-item { text-align:right; }
+    .stat-number { font-family:'Urbanist',sans-serif; font-size:36px; font-weight:700; color:var(--gold-light); line-height:1; }
+    .stat-label { font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-top:4px; }
+    .stat-divider { width:40px; height:1px; background:rgba(150,152,156,.3); margin-left:auto; margin-top:6px; }
+
+    /* ── MARQUEE ── */
+    .marquee-bar { background:var(--gold); padding:14px 0; overflow:hidden; white-space:nowrap; }
+    .marquee-track { display:inline-flex; animation:marquee 28s linear infinite; }
+    .marquee-item { font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.9); padding:0 40px; }
+    .marquee-dot { color:rgba(255,255,255,.4); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTIONS ── */
+    section { padding:100px 8vw; }
+    .section-eyebrow { display:inline-flex; align-items:center; gap:12px; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .section-eyebrow::before { content:''; display:block; width:30px; height:1px; background:var(--gold); }
+    .section-title { font-family:'Urbanist',sans-serif; font-size:clamp(32px,4vw,52px); font-weight:700; line-height:1.12; color:var(--stone); margin-bottom:24px; }
+    .section-title em { font-style:italic; color:var(--gold); }
+    .section-sub { font-size:16px; font-weight:300; line-height:1.75; color:var(--text-muted); max-width:560px; }
+
+    /* ── ABOUT ── */
+    #nosotros { background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-image-stack { position:relative; height:480px; }
+    .about-img-main { position:absolute; width:78%; height:380px; top:0; left:0; border-radius:2px; box-shadow:0 20px 60px rgba(0,0,0,.15); }
+    .about-img-accent { position:absolute; width:52%; height:260px; bottom:0; right:0; border-radius:2px; box-shadow:0 10px 40px rgba(0,0,0,.12); border:6px solid var(--cream); }
+    .about-badge { position:absolute; bottom:30px; left:-20px; background:var(--gold); color:#fff; padding:18px 22px; border-radius:2px; text-align:center; }
+    .about-badge-num { font-family:'Urbanist',sans-serif; font-size:32px; font-weight:700; display:block; line-height:1; }
+    .about-badge-text { font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; opacity:.85; display:block; margin-top:4px; }
+
+    /* ── SERVICES ── */
+    #servicios { background:var(--stone); }
+    #servicios .section-title { color:#fff; }
+    #servicios .section-sub { color:rgba(255,255,255,.5); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2px; margin-top:60px; }
+    .service-card { background:rgba(255,255,255,.04); border:1px solid rgba(150,152,156,.15); padding:40px 32px; position:relative; overflow:hidden; transition:background .3s; }
+    .service-card::after { content:''; position:absolute; bottom:0; left:0; height:2px; width:0; background:var(--gold); transition:width .4s; }
+    .service-card:hover { background:rgba(150,152,156,.06); }
+    .service-card:hover::after { width:100%; }
+    .service-num { display:block; font-family:'Urbanist',sans-serif; font-size:14px; font-weight:600; letter-spacing:.18em; color:var(--gold); margin-bottom:22px; }
+    .service-name { font-family:'Urbanist',sans-serif; font-size:20px; font-weight:600; color:#fff; margin-bottom:12px; }
+    .service-desc { font-size:14px; line-height:1.7; color:rgba(255,255,255,.45); }
+
+    /* ── GALLERY ── */
+    #portafolio { background:var(--white); }
+    .gallery-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; gap:40px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+    .chip { border:1px solid rgba(150,152,156,.5); background:transparent; color:var(--stone); padding:10px 20px; font:500 13px 'Raleway',sans-serif; letter-spacing:.03em; cursor:pointer; border-radius:40px; transition:background .2s,color .2s,border-color .2s; }
+    .chip:hover { border-color:var(--gold); }
+    .chip[aria-pressed="true"] { background:var(--stone); border-color:var(--stone); color:#fff; }
+    .chip small { opacity:.55; margin-left:6px; font-size:11px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .photo { display:block; width:100%; margin:0; aspect-ratio:4/5; padding:0; border:0; position:relative; overflow:hidden; border-radius:2px; cursor:zoom-in; background:var(--cream-dark); break-inside:avoid; -webkit-column-break-inside:avoid; }
+    .photo[hidden] { display:none; }
+    .photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+    .photo:hover img,.photo:focus-visible img { transform:scale(1.035); }
+    .photo:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .photo .tag { position:absolute; left:10px; bottom:10px; background:rgba(42,44,47,.78); color:#fff; font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:5px 9px; border-radius:2px; opacity:0; transition:opacity .25s; pointer-events:none; }
+    .photo:hover .tag,.photo:focus-visible .tag { opacity:1; }
+    .photo .tag.render { opacity:1; background:var(--gold); }
+    .gallery-count { margin:-14px 0 28px; font-size:13px; color:var(--text-muted); }
+
+    /* ── MACRU HOME ── */
+    #home { background:var(--white); border-top:1px solid var(--cream-dark); }
+    .home-head { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; margin-bottom:48px; }
+    .home-head .section-title { margin-bottom:0; }
+    .home-head .section-sub { max-width:440px; margin:0; }
+    .home-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .home-card { background:var(--cream); border:1px solid var(--cream-dark); display:flex; flex-direction:column; }
+    .home-card .photo { aspect-ratio:4/5; margin:0; }
+    .home-card .home-extra { display:none; }
+    .home-body { padding:20px 20px 22px; }
+    .home-body h3 { font-family:'Urbanist',sans-serif; font-size:22px; font-weight:600; color:var(--text); margin-bottom:8px; }
+    .home-body p { font-size:13.5px; line-height:1.6; color:var(--text-muted); margin-bottom:14px; }
+    .home-count { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text); }
+    @media (max-width:1000px){ .home-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:420px){ .home-grid { grid-template-columns:1fr; } }
+
+
+    /* ── SOCIO (co-marca) ── */
+    .socio-bar { position:fixed; top:0; left:0; right:0; z-index:101; height:34px; display:flex; align-items:center; justify-content:center; gap:10px; padding:0 16px;
+      background:#111; color:#fff; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; overflow:hidden; }
+    .socio-bar strong { font-weight:700; letter-spacing:.16em; }
+    .socio-bar em { font-style:normal; text-transform:none; letter-spacing:.02em; color:rgba(255,255,255,.7); margin-left:12px; overflow:hidden; text-overflow:ellipsis; }
+    .con-socio nav { top:34px; }
+    @media (max-width:760px){ .socio-bar em { display:none; } }
+
+    /* ── COTIZADOR ── */
+    #cotizador { background:var(--cream); }
+    .cz-head { max-width:760px; margin-bottom:44px; }
+    .cz { display:grid; grid-template-columns:1.35fr .95fr; gap:28px; align-items:start; }
+    .cz-steps { display:flex; flex-direction:column; gap:18px; }
+    .cz-step { background:#fff; border:1px solid var(--cream-dark); padding:26px 26px 24px; }
+    .cz-step h3 { display:flex; align-items:baseline; gap:12px; font-family:'Urbanist',sans-serif; font-size:19px; font-weight:600; color:var(--text); margin-bottom:16px; }
+    .cz-step h3 b { font-size:12px; letter-spacing:.14em; color:var(--text-muted); font-weight:600; }
+    .cz-opts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .cz-opts.two { grid-template-columns:repeat(2,1fr); }
+    .cz-opt { text-align:left; border:1px solid var(--cream-dark); background:var(--cream); padding:14px 14px 13px; border-radius:2px; cursor:pointer; transition:border-color .2s, background .2s, color .2s; font-family:'Raleway',sans-serif; }
+    .cz-opt strong { display:block; font-size:14.5px; font-weight:600; color:var(--text); }
+    .cz-opt small { display:block; margin-top:3px; font-size:12px; line-height:1.45; color:var(--text-muted); }
+    .cz-opt:hover { border-color:var(--stone-light); }
+    .cz-opt[aria-pressed="true"] { background:var(--stone); border-color:var(--stone); }
+    .cz-opt[aria-pressed="true"] strong { color:#fff; } .cz-opt[aria-pressed="true"] small { color:rgba(255,255,255,.7); }
+    .cz-qty { display:flex; align-items:center; gap:16px; }
+    .cz-qty input[type=range] { flex:1; accent-color:#111; height:28px; }
+    .cz-num { display:flex; align-items:center; border:1px solid var(--cream-dark); background:var(--cream); }
+    .cz-num input { width:84px; border:0; background:transparent; padding:11px 10px; font:600 18px 'Urbanist',sans-serif; text-align:right; color:var(--text); }
+    .cz-num span { padding-right:12px; font-size:13px; color:var(--text-muted); white-space:nowrap; }
+    .cz-sum { position:sticky; top:96px; background:var(--stone); color:#fff; padding:28px 26px 26px; }
+    .con-socio .cz-sum { top:130px; }
+    .cz-sum h3 { font-family:'Urbanist',sans-serif; font-size:22px; font-weight:600; margin-bottom:16px; }
+    .cz-sum dl { display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font-size:13.5px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.15); }
+    .cz-sum dt { color:rgba(255,255,255,.55); } .cz-sum dd { text-align:right; font-weight:500; }
+    .cz-price { padding:16px 0 4px; }
+    .cz-price .lbl { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+    .cz-price .val { font-family:'Urbanist',sans-serif; font-size:30px; font-weight:700; margin:4px 0 2px; }
+    .cz-price small { font-size:12px; color:rgba(255,255,255,.6); line-height:1.5; display:block; }
+    .cz-form { margin-top:16px; display:grid; gap:10px; }
+    .cz-form input, .cz-form select { width:100%; padding:12px 14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#fff; font:400 14px 'Raleway',sans-serif; border-radius:2px; }
+    .cz-form input::placeholder { color:rgba(255,255,255,.5); }
+    .cz-form select option { color:#111; }
+    .cz-form input:focus, .cz-form select:focus { outline:none; border-color:#fff; }
+    .cz-form input.invalid { border-color:#E08A80; }
+    .cz-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .cz-check { display:flex; align-items:center; gap:10px; font-size:14px; cursor:pointer; padding:4px 0; }
+    .cz-check input { width:18px; height:18px; accent-color:#fff; }
+    .cz-visit[hidden] { display:none; }
+    .cz-btn { width:100%; padding:15px; font:600 12.5px 'Raleway',sans-serif; letter-spacing:.14em; text-transform:uppercase; border:0; cursor:pointer; border-radius:2px; transition:background .2s; }
+    .cz-btn.main { background:#fff; color:#111; } .cz-btn.main:hover { background:#D9D9D9; }
+    .cz-btn.wa { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; gap:8px; }
+    .cz-btn.wa:hover { border-color:#fff; }
+    .cz-btn:disabled { opacity:.6; cursor:wait; }
+    .cz-status { font-size:13px; line-height:1.55; padding:12px 14px; background:rgba(255,255,255,.08); border-left:3px solid #fff; }
+    .cz-status[data-kind="err"] { border-color:#E08A80; }
+    .cz-status a { color:#fff; }
+    .cz-hp { position:absolute; left:-9999px; }
+    @media (max-width:900px){ .cz { grid-template-columns:1fr; } .cz-sum { position:static; } }
+    @media (max-width:600px){ .cz-opts { grid-template-columns:repeat(2,1fr); } .cz-step { padding:20px 16px; } .cz-row { grid-template-columns:1fr; } }
+
+    /* ── BARRA FIJA EN CELULAR ── */
+    .mbar { display:none; }
+    @media (max-width:760px){
+      .mbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:150; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        background:rgba(255,255,255,.97); border-top:1px solid var(--cream-dark); box-shadow:0 -6px 24px rgba(0,0,0,.08); }
+      .mbar a { display:flex; align-items:center; justify-content:center; gap:8px; height:46px; font:600 12.5px 'Raleway',sans-serif; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; border-radius:2px; }
+      .mbar .c { background:#111; color:#fff; } .mbar .w { background:#25D366; color:#fff; }
+      .wa-float { display:none !important; }
+      body { padding-bottom:70px; }
+    }
+
+    /* ── PROCESO DE OBRA (fotos) ── */
+    #obra { background:var(--stone); }
+    #obra .section-title { color:#fff; }
+    #obra .section-sub { color:rgba(255,255,255,.55); margin-bottom:12px; }
+    .obra-group { margin-top:56px; }
+    .obra-group h3 { font-family:'Urbanist',sans-serif; font-size:24px; font-weight:600; color:#fff; margin-bottom:22px; display:flex; align-items:baseline; gap:14px; }
+    .obra-group h3 small { font:500 11px 'Raleway',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); }
+    #obra .photo { background:rgba(255,255,255,.06); }
+
+
+    /* ── NOSOTROS e INSTAGRAM con fotos ── */
+    .about-img-main,.about-img-accent { overflow:hidden; background:var(--cream-dark); }
+    .about-img-main img,.about-img-accent img { width:100%; height:100%; object-fit:cover; display:block; }
+    .insta-sample img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ── INSTAGRAM CTA ── */
+    #instagram { background:var(--cream); }
+    .insta-cta-box {
+      background: var(--stone);
+      border-radius:2px;
+      padding:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:40px;
+      flex-wrap:wrap;
+      margin-top:48px;
+    }
+    .insta-cta-left { display:flex; align-items:center; gap:24px; }
+    .insta-icon { width:64px; height:64px; border:1.5px solid var(--gold); border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .insta-cta-text h3 { font-family:'Urbanist',sans-serif; font-size:26px; color:#fff; margin-bottom:6px; }
+    .insta-cta-text p { font-size:14px; color:rgba(255,255,255,.5); }
+    .insta-sample-grid { display:grid; grid-template-columns:repeat(4,80px); gap:4px; margin-top:36px; }
+    .insta-sample { width:80px; height:80px; border-radius:2px; overflow:hidden; }
+
+    /* ── PROCESS ── */
+    #proceso { background:var(--cream-dark); }
+    .process-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0; margin-top:64px; position:relative; }
+    .process-grid::before { content:''; position:absolute; top:36px; left:10%; right:10%; height:1px; background:var(--gold); opacity:.35; }
+    .process-step { padding:0 24px; text-align:center; }
+    .process-num { width:72px; height:72px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; background:var(--cream-dark); font-family:'Urbanist',sans-serif; font-size:24px; font-weight:700; color:var(--gold); position:relative; z-index:1; }
+    .process-title { font-family:'Urbanist',sans-serif; font-size:18px; font-weight:600; color:var(--stone); margin-bottom:10px; }
+    .process-desc { font-size:14px; line-height:1.65; color:var(--text-muted); }
+
+
+    /* ── CONTACT ── */
+    #contacto { background:var(--cream); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .contact-form { background:#fff; padding:48px; border-radius:2px; box-shadow:0 4px 40px rgba(0,0,0,.06); }
+    .form-group { margin-bottom:22px; }
+    .form-group label { display:block; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--stone-light); margin-bottom:8px; }
+    .form-group input,.form-group textarea,.form-group select { width:100%; padding:13px 16px; border:1px solid #D6D6D6; border-radius:2px; background:var(--white); font-family:'Raleway',sans-serif; font-size:15px; color:var(--text); outline:none; transition:border-color .2s; appearance:none; }
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--gold); }
+    .form-group textarea { resize:vertical; min-height:110px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group input.invalid, .form-group select.invalid { border-color:#A83A2E; }
+    .hp-field { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .form-actions { display:grid; grid-template-columns:1fr; gap:12px; margin-top:6px; }
+    .form-actions .btn-primary { width:100%; font-size:14px; text-align:center; }
+    .form-actions .btn-primary:disabled, .btn-wa:disabled { opacity:.6; cursor:wait; transform:none; }
+    .btn-wa { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px 24px; background:transparent; color:var(--stone); border:1px solid var(--stone); border-radius:2px; font-family:'Raleway',sans-serif; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:background .25s,color .25s; }
+    .btn-wa:hover { background:var(--stone); color:#fff; }
+    .form-status { margin-top:16px; padding:12px 14px; border-radius:2px; font-size:14px; line-height:1.55; border:1px solid transparent; }
+    .form-status[data-kind="ok"] { background:#EAF3EC; color:#244D33; border-color:#BFD9C7; }
+    .form-status[data-kind="err"] { background:#FBEDEA; color:#7A2A20; border-color:#EBC3BC; }
+    .form-status[data-kind="info"] { background:var(--cream); color:var(--stone); border-color:var(--cream-dark); }
+    .form-status a { color:inherit; font-weight:600; }
+    .footer-admin { color:rgba(255,255,255,.25); text-decoration:none; margin-left:14px; }
+    .footer-admin:hover { color:var(--gold-light); }
+    .contact-info-block { padding-top:20px; }
+    .contact-detail { display:flex; gap:16px; align-items:flex-start; margin-bottom:32px; }
+    .contact-icon { width:44px; height:44px; background:var(--gold); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .contact-detail-title { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+    .contact-detail-value { font-size:15px; font-weight:500; color:var(--stone); }
+    .contact-detail-value a { color:var(--stone); text-decoration:none; }
+    .contact-detail-value a:hover { color:var(--gold); }
+
+    /* WhatsApp float */
+    .wa-float { position:fixed; bottom:32px; right:32px; z-index:200; width:60px; height:60px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(37,211,102,.4); text-decoration:none; transition:transform .2s,box-shadow .2s; }
+    .wa-float:hover { transform:scale(1.08); box-shadow:0 8px 30px rgba(37,211,102,.55); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--stone); padding:64px 8vw 40px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:36px; }
+    .footer-brand { font-family:'Urbanist',sans-serif; font-size:28px; font-weight:700; color:var(--gold-light); margin-bottom:16px; }
+    .footer-brand span { color:#fff; }
+    .footer-tagline { font-size:14px; line-height:1.7; color:rgba(255,255,255,.38); max-width:320px; }
+    .footer-col-title { font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .footer-links { list-style:none; }
+    .footer-links li { margin-bottom:10px; }
+    .footer-links a { font-size:14px; color:rgba(255,255,255,.45); text-decoration:none; transition:color .2s; }
+    .footer-links a:hover { color:var(--gold-light); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-copy { font-size:13px; color:rgba(255,255,255,.25); }
+    .social-links { display:flex; gap:16px; }
+    .social-link { width:38px; height:38px; border:1px solid rgba(255,255,255,.12); border-radius:2px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.45); text-decoration:none; font-size:16px; transition:border-color .2s,color .2s; }
+    .social-link:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ── MODAL ── */
+    .lb { display:none; position:fixed; inset:0; background:rgba(14,11,8,.95); z-index:500; flex-direction:column; align-items:center; justify-content:center; padding:56px 64px 28px; }
+    .lb.active { display:flex; }
+    .lb-stage { flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; }
+    .lb-img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:2px; box-shadow:0 10px 60px rgba(0,0,0,.5); }
+    .lb-info { margin-top:16px; text-align:center; color:#fff; min-height:48px; }
+    .lb-cap { font-family:'Urbanist',sans-serif; font-size:19px; margin-bottom:4px; }
+    .lb-sub { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); }
+    .lb-btn { position:absolute; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#fff; width:46px; height:46px; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .lb-btn:hover { background:rgba(150,152,156,.55); }
+    .lb-close { top:14px; right:18px; }
+    .lb-prev { left:14px; top:50%; transform:translateY(-50%); }
+    .lb-next { right:14px; top:50%; transform:translateY(-50%); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      #nosotros,#contacto { grid-template-columns:1fr; }
+      .hero-stats { display:none; }
+      .footer-top { grid-template-columns:1fr; gap:40px; }
+      .photo-grid { grid-template-columns:repeat(2,1fr); }
+      .gallery-header { flex-direction:column; align-items:flex-start; gap:24px; margin-bottom:36px; }
+      .insta-cta-box { flex-direction:column; padding:40px; }
+    }
+    @media(max-width:600px) {
+      section { padding:70px 5vw; }
+      nav { padding:0 4vw; }
+      .nav-links { display:none; }
+      .form-row { grid-template-columns:1fr; }
+      .photo-grid { gap:8px; }
+      .filter-bar { flex-wrap:nowrap; overflow-x:auto; margin-right:-5vw; padding-right:5vw; padding-bottom:6px; scrollbar-width:none; }
+      .filter-bar::-webkit-scrollbar { display:none; }
+      .chip { flex-shrink:0; padding:9px 16px; }
+      .photo .tag { display:none; }
+      .lb { padding:52px 8px 16px; }
+      .lb-prev { left:6px; top:auto; bottom:84px; transform:none; width:40px; height:40px; }
+      .lb-next { right:6px; top:auto; bottom:84px; transform:none; width:40px; height:40px; }
+    }
+  </style>
+<script src="socio.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#inicio" class="nav-logo">MACRU<span> Construcciones</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#obra">Obra</a></li>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#cotizador" class="nav-cta">Cotizar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Construcción de Élite</p>
+    <h1>La perfección<br>en cada<br><em>superficie</em></h1>
+    <p class="hero-sub">Especialistas en mármol natural, cuarzo, porcelanato y acabados de alto nivel. Transformamos espacios con materiales de primera calidad y acabados impecables.</p>
+    <div class="hero-actions">
+      <a href="#cotizador" class="btn-primary">Cotiza en 1 minuto</a>
+      <a href="#portafolio" class="btn-outline">Ver trabajos →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <p class="stat-number">500+</p>
+      <p class="stat-label">Proyectos completados</p>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item">
+      <p class="stat-number">10+</p>
+      <p class="stat-label">Años de experiencia</p>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item">
+      <p class="stat-number">100%</p>
+      <p class="stat-label">Clientes satisfechos</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Mármol Natural</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Cuarzo Engineered</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Granito</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Porcelanato</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Pisos y Revestimientos</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Mesadas a Medida</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Escaleras</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Baños de Lujo</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Mármol Natural</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Cuarzo Engineered</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Granito</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Porcelanato</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Pisos y Revestimientos</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Mesadas a Medida</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Escaleras</span><span class="marquee-dot"> ◆ </span>
+    <span class="marquee-item">Baños de Lujo</span><span class="marquee-dot"> ◆ </span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <p class="section-eyebrow" style="color:var(--gold);">Lo que hacemos</p>
+  <h2 class="section-title">Nuestros <em>servicios</em></h2>
+  <p class="section-sub">Desde el diseño hasta la instalación final, nos encargamos de todo.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <p class="service-name">Diseño y ejecución integral de acabados</p>
+      <p class="service-desc">Diseñamos y ejecutamos los acabados de tu hogar de principio a fin: selección de materiales, despiece e instalación.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <p class="service-name">Muebles y esculturas de piedra natural</p>
+      <p class="service-desc">Fabricación e instalación de muebles y esculturas en mármol, granito y piedra natural, hechos a la medida.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <p class="service-name">Consultoría de proyectos</p>
+      <p class="service-desc">Asesoría en proyectos de acabados y construcción, con renderización del espacio y guía en cada etapa.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <p class="service-name">Remodelación integral</p>
+      <p class="service-desc">Renovamos espacios completos —baños, cocinas y áreas sociales— coordinando cada etapa de la obra.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <p class="service-name">Construcción desde cero</p>
+      <p class="service-desc">Construcción de proyectos residenciales desde cero: de la obra civil a los acabados finales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZADOR -->
+<section id="cotizador">
+  <div class="cz-head">
+    <p class="section-eyebrow">Cotizador</p>
+    <h2 class="section-title">Arma tu proyecto en <em>1 minuto</em></h2>
+    <p class="section-sub">Elige qué quieres hacer, la medida y el acabado. Te mandamos el precio exacto y, si quieres, agendamos la visita de medición sin costo.</p>
+  </div>
+  <div class="cz">
+    <div class="cz-steps">
+      <div class="cz-step"><h3><b>01</b>¿Qué quieres hacer?</h3><div class="cz-opts" id="czProy" role="group" aria-label="Tipo de proyecto"></div></div>
+      <div class="cz-step"><h3><b>02</b>¿De qué tamaño?</h3>
+        <div class="cz-qty"><input type="range" id="czRange" aria-label="Medida"><label class="cz-num"><input type="number" id="czQty" inputmode="decimal" aria-label="Medida exacta"><span id="czUnit"></span></label></div>
+      </div>
+      <div class="cz-step"><h3><b>03</b>Nivel de acabado</h3><div class="cz-opts" id="czNivel" role="group" aria-label="Nivel de acabado"></div></div>
+      <div class="cz-step"><h3><b>04</b>¿Incluye material?</h3><div class="cz-opts two" id="czMat" role="group" aria-label="Material"></div></div>
+    </div>
+    <aside class="cz-sum" aria-live="polite">
+      <h3>Tu proyecto</h3>
+      <dl id="czDl"></dl>
+      <div class="cz-price" id="czPrice"></div>
+      <form class="cz-form" id="czForm" novalidate>
+        <input class="cz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input name="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="100" aria-label="Nombre">
+        <div class="cz-row"><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Teléfono (10 dígitos)" maxlength="20" aria-label="Teléfono"><input name="zona" placeholder="Municipio o colonia" maxlength="80" aria-label="Municipio o colonia"></div>
+        <label class="cz-check"><input type="checkbox" id="czVisita"> Quiero agendar visita de medición</label>
+        <div class="cz-row cz-visit" id="czVisit" hidden><input name="fecha" type="date" aria-label="Fecha preferida"><select name="horario" aria-label="Horario"><option>Mañana (9 a 13 h)</option><option>Tarde (13 a 18 h)</option></select></div>
+        <button type="submit" class="cz-btn main" id="czSend">Recibir cotización</button>
+        <button type="button" class="cz-btn wa" id="czWa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.96 9.96 0 0012.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm5.8 14.2c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.05.28-3.53-.74-2.98-1.23-4.9-4.24-5.05-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.46.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.02.66.5.24.55.8 1.9.87 2.04.07.14.12.3.02.5-.1.2-.15.32-.3.5-.15.17-.3.38-.44.5-.15.15-.3.3-.13.6.17.3.75 1.24 1.62 2.01 1.1 1 2.03 1.3 2.33 1.45.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.94.3.15.5.22.57.35.07.13.07.75-.17 1.42z"/></svg> Enviar por WhatsApp</button>
+        <p class="cz-status" id="czStatus" hidden></p>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portafolio">
+  <div class="gallery-header">
+    <div>
+      <p class="section-eyebrow">Portafolio</p>
+      <h2 class="section-title">Trabajos <em>terminados</em></h2>
+    </div>
+    <a href="https://www.instagram.com/macrucya/" target="_blank" rel="noopener" class="btn-primary" style="white-space:nowrap;">Ver más en Instagram</a>
+  </div>
+
+  <div class="filter-bar" role="group" aria-label="Filtrar trabajos por tipo">
+    <button type="button" class="chip" data-f="all" aria-pressed="true">Todos<small>86</small></button>
+    <button type="button" class="chip" data-f="banos" aria-pressed="false">Baños<small>32</small></button>
+    <button type="button" class="chip" data-f="fachadas" aria-pressed="false">Fachadas<small>6</small></button>
+    <button type="button" class="chip" data-f="esculturas" aria-pressed="false">Esculturas<small>2</small></button>
+    <button type="button" class="chip" data-f="cocinas" aria-pressed="false">Cocinas<small>8</small></button>
+    <button type="button" class="chip" data-f="exteriores" aria-pressed="false">Exteriores<small>15</small></button>
+    <button type="button" class="chip" data-f="interiores" aria-pressed="false">Interiores<small>12</small></button>
+    <button type="button" class="chip" data-f="renders" aria-pressed="false">Renders<small>3</small></button>
+    <button type="button" class="chip" data-f="escaleras" aria-pressed="false">Escaleras<small>8</small></button>
+  </div>
+
+  <div class="photo-grid" id="photoGrid" data-lb>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-011.webp" data-gw="900" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-011.webp" width="405" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-017.webp" data-gw="1600" data-gh="900" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-017.webp" width="720" height="405" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-042.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-042.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-019.webp" data-gw="1600" data-gh="900" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-019.webp" width="720" height="405" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-045.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-045.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-046.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-046.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-051.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-051.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-052.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-052.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-055.webp" data-gw="492" data-gh="485" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-055.webp" width="492" height="485" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-001.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-001.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-058.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-058.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-006.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-006.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-007.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-007.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-059.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-059.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-009.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-009.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-060.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-060.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-061.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-061.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-065.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-065.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-022.webp" data-gw="1600" data-gh="1200" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-022.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-069.webp" data-gw="828" data-gh="819" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-069.webp" width="720" height="712" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-070.webp" data-gw="814" data-gh="826" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-070.webp" width="710" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-071.webp" data-gw="828" data-gh="814" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-071.webp" width="720" height="708" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-072.webp" data-gw="828" data-gh="1034" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-072.webp" width="577" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-074.webp" data-gw="828" data-gh="1024" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-074.webp" width="582" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-075.webp" data-gw="828" data-gh="815" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-075.webp" width="720" height="709" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-076.webp" data-gw="828" data-gh="821" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-076.webp" width="720" height="714" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-077.webp" data-gw="828" data-gh="818" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-077.webp" width="720" height="711" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-079.webp" data-gw="828" data-gh="817" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-079.webp" width="720" height="710" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-025.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-025.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-027.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-027.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-028.webp" data-gw="1200" data-gh="1600" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-028.webp" width="540" height="720" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="banos" data-full="img/g/banos-032.webp" data-gw="1280" data-gh="960" data-cap="Baños" data-sub="Terminado" aria-label="Ampliar foto: Baños"><img src="img/t/banos-032.webp" width="720" height="540" loading="lazy" decoding="async" alt="Baños – terminado, MACRU Construcciones"><span class="tag">Baños</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachada-n1.webp" data-gw="497" data-gh="402" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachada-n1.webp" width="497" height="402" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachadas-n8.webp" data-gw="750" data-gh="931" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachadas-n8.webp" width="580" height="720" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachadas-034.webp" data-gw="1600" data-gh="1200" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachadas-034.webp" width="720" height="540" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachadas-037.webp" data-gw="1600" data-gh="1200" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachadas-037.webp" width="720" height="540" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachadas-080.webp" data-gw="1448" data-gh="828" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachadas-080.webp" width="720" height="412" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="fachadas" data-full="img/g/fachadas-029.webp" data-gw="1200" data-gh="1600" data-cap="Fachadas" data-sub="Terminado" aria-label="Ampliar foto: Fachadas"><img src="img/t/fachadas-029.webp" width="540" height="720" loading="lazy" decoding="async" alt="Fachadas – terminado, MACRU Construcciones"><span class="tag">Fachadas</span></button>
+      <button type="button" class="photo" data-cat="esculturas" data-full="img/g/esculturas-n9.webp" data-gw="750" data-gh="934" data-cap="Esculturas" data-sub="Terminado" aria-label="Ampliar foto: Esculturas"><img src="img/t/esculturas-n9.webp" width="578" height="720" loading="lazy" decoding="async" alt="Esculturas – terminado, MACRU Construcciones"><span class="tag">Esculturas</span></button>
+      <button type="button" class="photo" data-cat="esculturas" data-full="img/g/esculturas-n10.webp" data-gw="750" data-gh="930" data-cap="Esculturas" data-sub="Terminado" aria-label="Ampliar foto: Esculturas"><img src="img/t/esculturas-n10.webp" width="581" height="720" loading="lazy" decoding="async" alt="Esculturas – terminado, MACRU Construcciones"><span class="tag">Esculturas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/home-isla.webp" data-gw="750" data-gh="913" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/home-isla.webp" width="591" height="720" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-n3.webp" data-gw="1600" data-gh="900" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-n3.webp" width="720" height="405" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-003.webp" data-gw="1600" data-gh="1200" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-003.webp" width="720" height="540" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-004.webp" data-gw="1200" data-gh="1600" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-004.webp" width="540" height="720" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-057.webp" data-gw="1600" data-gh="1200" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-057.webp" width="720" height="540" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-005.webp" data-gw="1200" data-gh="1600" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-005.webp" width="540" height="720" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-078.webp" data-gw="828" data-gh="811" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-078.webp" width="720" height="705" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="cocinas" data-full="img/g/cocinas-023.webp" data-gw="1200" data-gh="1600" data-cap="Cocinas" data-sub="Terminado" aria-label="Ampliar foto: Cocinas"><img src="img/t/cocinas-023.webp" width="540" height="720" loading="lazy" decoding="async" alt="Cocinas – terminado, MACRU Construcciones"><span class="tag">Cocinas</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-n2.webp" data-gw="1200" data-gh="1600" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-n2.webp" width="540" height="720" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-n4.webp" data-gw="1200" data-gh="1600" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-n4.webp" width="540" height="720" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-n11.webp" data-gw="750" data-gh="748" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-n11.webp" width="720" height="718" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-n12.webp" data-gw="750" data-gh="748" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-n12.webp" width="720" height="718" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-n13.webp" data-gw="750" data-gh="741" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-n13.webp" width="720" height="711" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-035.webp" data-gw="1600" data-gh="1200" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-035.webp" width="720" height="540" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-036.webp" data-gw="1600" data-gh="1200" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-036.webp" width="720" height="540" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-047.webp" data-gw="1600" data-gh="1200" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-047.webp" width="720" height="540" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-014.webp" data-gw="1600" data-gh="900" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-014.webp" width="720" height="405" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-020.webp" data-gw="1600" data-gh="900" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-020.webp" width="720" height="405" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-050.webp" data-gw="1600" data-gh="1200" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-050.webp" width="720" height="540" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-053.webp" data-gw="1200" data-gh="1600" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-053.webp" width="540" height="720" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-054.webp" data-gw="1200" data-gh="1600" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-054.webp" width="540" height="720" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="exteriores" data-full="img/g/exteriores-026.webp" data-gw="1200" data-gh="1600" data-cap="Exteriores" data-sub="Terminado" aria-label="Ampliar foto: Exteriores"><img src="img/t/exteriores-026.webp" width="540" height="720" loading="lazy" decoding="async" alt="Exteriores – terminado, MACRU Construcciones"><span class="tag">Exteriores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-n14.webp" data-gw="750" data-gh="735" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-n14.webp" width="720" height="706" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-n15.webp" data-gw="750" data-gh="747" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-n15.webp" width="720" height="717" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-n16.webp" data-gw="750" data-gh="741" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-n16.webp" width="720" height="711" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-n17.webp" data-gw="750" data-gh="1238" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-n17.webp" width="436" height="720" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-n18.webp" data-gw="750" data-gh="1093" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-n18.webp" width="494" height="720" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-081.webp" data-gw="1600" data-gh="1200" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-081.webp" width="720" height="540" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-040.webp" data-gw="1600" data-gh="1200" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-040.webp" width="720" height="540" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-041.webp" data-gw="1600" data-gh="1200" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-041.webp" width="720" height="540" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-016.webp" data-gw="1600" data-gh="900" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-016.webp" width="720" height="405" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-008.webp" data-gw="1200" data-gh="1600" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-008.webp" width="540" height="720" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-066.webp" data-gw="1200" data-gh="1600" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-066.webp" width="540" height="720" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="interiores" data-full="img/g/interiores-031.webp" data-gw="1280" data-gh="960" data-cap="Interiores" data-sub="Terminado" aria-label="Ampliar foto: Interiores"><img src="img/t/interiores-031.webp" width="720" height="540" loading="lazy" decoding="async" alt="Interiores – terminado, MACRU Construcciones"><span class="tag">Interiores</span></button>
+      <button type="button" class="photo" data-cat="renders" data-full="img/g/render-119.webp" data-gw="1600" data-gh="900" data-cap="Render" data-sub="Render del proyecto" aria-label="Ampliar foto: Render"><img src="img/t/render-119.webp" width="720" height="405" loading="lazy" decoding="async" alt="Render – render del proyecto, MACRU Construcciones"><span class="tag render">Render</span></button>
+      <button type="button" class="photo" data-cat="renders" data-full="img/g/render-120.webp" data-gw="1280" data-gh="720" data-cap="Render" data-sub="Render del proyecto" aria-label="Ampliar foto: Render"><img src="img/t/render-120.webp" width="720" height="405" loading="lazy" decoding="async" alt="Render – render del proyecto, MACRU Construcciones"><span class="tag render">Render</span></button>
+      <button type="button" class="photo" data-cat="renders" data-full="img/g/render-121.webp" data-gw="1280" data-gh="720" data-cap="Render" data-sub="Render del proyecto" aria-label="Ampliar foto: Render"><img src="img/t/render-121.webp" width="720" height="405" loading="lazy" decoding="async" alt="Render – render del proyecto, MACRU Construcciones"><span class="tag render">Render</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-n5.webp" data-gw="783" data-gh="822" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-n5.webp" width="686" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-n6.webp" data-gw="750" data-gh="748" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-n6.webp" width="720" height="718" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-n7.webp" data-gw="750" data-gh="751" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-n7.webp" width="719" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-062.webp" data-gw="1200" data-gh="1600" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-062.webp" width="540" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-039.webp" data-gw="1200" data-gh="1600" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-039.webp" width="540" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-063.webp" data-gw="1200" data-gh="1600" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-063.webp" width="540" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-010.webp" data-gw="1200" data-gh="1600" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-010.webp" width="540" height="720" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+      <button type="button" class="photo" data-cat="escaleras" data-full="img/g/escaleras-073.webp" data-gw="828" data-gh="601" data-cap="Escaleras" data-sub="Terminado" aria-label="Ampliar foto: Escaleras"><img src="img/t/escaleras-073.webp" width="720" height="523" loading="lazy" decoding="async" alt="Escaleras – terminado, MACRU Construcciones"><span class="tag">Escaleras</span></button>
+  </div>
+
+  <p style="margin-top:32px;font-size:14px;color:var(--text-muted);text-align:center;">
+    ¿Quieres ver más de nuestros trabajos?
+    <a href="https://www.instagram.com/macrucya/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">Visita @macrucya en Instagram →</a>
+  </p>
+</section>
+
+<!-- PROCESO DE OBRA -->
+<section id="obra">
+  <p class="section-eyebrow">En obra</p>
+  <h2 class="section-title">Así se hace: <em>proceso de obra</em></h2>
+  <p class="section-sub">Fotos reales de proyectos en marcha: desde la estructura hasta la colocación de cada pieza.</p>
+  <div class="obra-group">
+    <h3>Estructura y obra civil<small>10 fotos</small></h3>
+    <div class="photo-grid" data-lb>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-097.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-097.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-098.webp" data-gw="1200" data-gh="1600" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-098.webp" width="540" height="720" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-099.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-099.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-100.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-100.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-103.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-103.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-104.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-104.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-105.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-105.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-107.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-107.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-109.webp" data-gw="1600" data-gh="1200" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-109.webp" width="720" height="540" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="estructura" data-full="img/g/obra-estructura-112.webp" data-gw="1200" data-gh="1600" data-cap="Estructura y obra civil" data-sub="En proceso" aria-label="Ampliar foto: Estructura y obra civil"><img src="img/t/obra-estructura-112.webp" width="540" height="720" loading="lazy" decoding="async" alt="Estructura y obra civil – en proceso, MACRU Construcciones"></button>
+    </div>
+  </div>
+  <div class="obra-group">
+    <h3>Corte y taller<small>5 fotos</small></h3>
+    <div class="photo-grid" data-lb>
+      <button type="button" class="photo" data-cat="taller" data-full="img/g/obra-taller-114.webp" data-gw="1600" data-gh="1200" data-cap="Corte y taller" data-sub="En proceso" aria-label="Ampliar foto: Corte y taller"><img src="img/t/obra-taller-114.webp" width="720" height="540" loading="lazy" decoding="async" alt="Corte y taller – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="taller" data-full="img/g/obra-taller-082.webp" data-gw="1200" data-gh="1600" data-cap="Corte y taller" data-sub="En proceso" aria-label="Ampliar foto: Corte y taller"><img src="img/t/obra-taller-082.webp" width="540" height="720" loading="lazy" decoding="async" alt="Corte y taller – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="taller" data-full="img/g/obra-taller-083.webp" data-gw="1200" data-gh="1600" data-cap="Corte y taller" data-sub="En proceso" aria-label="Ampliar foto: Corte y taller"><img src="img/t/obra-taller-083.webp" width="540" height="720" loading="lazy" decoding="async" alt="Corte y taller – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="taller" data-full="img/g/obra-taller-106.webp" data-gw="1600" data-gh="1200" data-cap="Corte y taller" data-sub="En proceso" aria-label="Ampliar foto: Corte y taller"><img src="img/t/obra-taller-106.webp" width="720" height="540" loading="lazy" decoding="async" alt="Corte y taller – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="taller" data-full="img/g/obra-taller-113.webp" data-gw="1600" data-gh="1200" data-cap="Corte y taller" data-sub="En proceso" aria-label="Ampliar foto: Corte y taller"><img src="img/t/obra-taller-113.webp" width="720" height="540" loading="lazy" decoding="async" alt="Corte y taller – en proceso, MACRU Construcciones"></button>
+    </div>
+  </div>
+  <div class="obra-group">
+    <h3>Colocación e instalación<small>16 fotos</small></h3>
+    <div class="photo-grid" data-lb>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-117.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-117.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-118.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-118.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-064.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-064.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-033.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-033.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-038.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-038.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-012.webp" data-gw="1600" data-gh="900" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-012.webp" width="720" height="405" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-044.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-044.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-115.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-115.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-096.webp" data-gw="1600" data-gh="900" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-096.webp" width="720" height="405" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-095.webp" data-gw="1600" data-gh="900" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-095.webp" width="720" height="405" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-116.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-116.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-101.webp" data-gw="1200" data-gh="1600" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-101.webp" width="540" height="720" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-102.webp" data-gw="1200" data-gh="1600" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-102.webp" width="540" height="720" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-108.webp" data-gw="1200" data-gh="1600" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-108.webp" width="540" height="720" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-110.webp" data-gw="1600" data-gh="1200" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-110.webp" width="720" height="540" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+      <button type="button" class="photo" data-cat="colocacion" data-full="img/g/obra-colocacion-111.webp" data-gw="1200" data-gh="1600" data-cap="Colocación e instalación" data-sub="En proceso" aria-label="Ampliar foto: Colocación e instalación"><img src="img/t/obra-colocacion-111.webp" width="540" height="720" loading="lazy" decoding="async" alt="Colocación e instalación – en proceso, MACRU Construcciones"></button>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM CTA -->
+<section id="instagram">
+  <p class="section-eyebrow">Síguenos</p>
+  <h2 class="section-title">Mira nuestros <em>últimos trabajos</em></h2>
+  <p class="section-sub">Publicamos proyectos terminados, detalles de materiales y el proceso de instalación.</p>
+
+  <div class="insta-cta-box">
+    <div class="insta-cta-left">
+      <div class="insta-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="#111111" stroke="none"/>
+        </svg>
+      </div>
+      <div class="insta-cta-text">
+        <h3>@macrucya</h3>
+        <p>Fotos y videos de cada proyecto · Actualizaciones diarias</p>
+      </div>
+    </div>
+    <a href="https://www.instagram.com/macrucya/" target="_blank" class="btn-primary" style="font-size:14px;">Ver perfil en Instagram</a>
+  </div>
+
+  <!-- Muestras -->
+  <div class="insta-sample-grid" style="margin-top:24px;">
+    <div class="insta-sample"><img src="img/t/banos-011.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/cocinas-003.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/escaleras-062.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/escaleras-010.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/fachadas-034.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/exteriores-043.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/exteriores-014.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+    <div class="insta-sample"><img src="img/t/fachada-n1.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proceso">
+  <div style="text-align:center;">
+    <p class="section-eyebrow" style="justify-content:center;">Cómo trabajamos</p>
+    <h2 class="section-title" style="text-align:center;">Nuestro <em>proceso</em></h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center;">Del primer contacto a la entrega final, en cuatro pasos claros.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-num">1</div>
+      <p class="process-title">Consulta</p>
+      <p class="process-desc">Escuchamos tu proyecto, visitamos el espacio y entendemos tus necesidades y presupuesto.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">2</div>
+      <p class="process-title">Diseño y Selección</p>
+      <p class="process-desc">Te guiamos en la elección del material ideal: veta, color, acabado y formato.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">3</div>
+      <p class="process-title">Fabricación</p>
+      <p class="process-desc">Cortamos, pulimos y preparamos cada pieza con maquinaria de precisión en nuestro taller.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">4</div>
+      <p class="process-title">Instalación</p>
+      <p class="process-desc">Nuestro equipo instala y da el acabado final. Entregamos limpio y con garantía escrita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="contact-info-block">
+    <p class="section-eyebrow">Contacto</p>
+    <h2 class="section-title">Hablemos de tu<br><em>proyecto</em></h2>
+    <p class="section-sub" style="margin-bottom:48px;">Cotizamos sin cargo. Cuéntanos qué necesitas y te asesoramos en la mejor solución en mármol y materiales.</p>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <p class="contact-detail-title">Ubicación</p>
+        <p class="contact-detail-value">México · Obras en toda la República</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📱</div>
+      <div>
+        <p class="contact-detail-title">WhatsApp</p>
+        <p class="contact-detail-value">
+          <a href="https://wa.me/527225126855?text=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20de%20m%C3%A1rmol" target="_blank">+52 722 512 6855</a>
+        </p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📷</div>
+      <div>
+        <p class="contact-detail-title">Instagram</p>
+        <p class="contact-detail-value">
+          <a href="https://www.instagram.com/macrucya/" target="_blank">@macrucya</a>
+        </p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <p class="contact-detail-title">Horario</p>
+        <p class="contact-detail-value">Lunes a Viernes · 8:00 am – 6:00 pm</p>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3 style="font-family:'Urbanist',sans-serif;font-size:24px;color:var(--stone);margin-bottom:28px;">Solicitar cotización</h3>
+    <form id="leadForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="lf-nombre">Nombre</label>
+          <input id="lf-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="100" required />
+        </div>
+        <div class="form-group">
+          <label for="lf-tel">Teléfono</label>
+          <input id="lf-tel" name="telefono" type="tel" placeholder="10 dígitos" autocomplete="tel" maxlength="30" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="lf-email">Correo electrónico <span style="text-transform:none;letter-spacing:0;font-weight:400;">(opcional)</span></label>
+        <input id="lf-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" maxlength="120" />
+      </div>
+      <div class="form-group">
+        <label for="lf-servicio">Tipo de proyecto</label>
+        <select id="lf-servicio" name="servicio">
+          <option value="">Selecciona un servicio</option>
+          <option>Diseño y ejecución integral de acabados</option>
+          <option>Muebles y esculturas de piedra natural</option>
+          <option>Consultoría de proyectos</option>
+          <option>Remodelación integral</option>
+          <option>Construcción desde cero</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="lf-mensaje">Descripción del proyecto</label>
+        <textarea id="lf-mensaje" name="mensaje" maxlength="2000" placeholder="Cuéntanos los detalles: dimensiones aproximadas, material de preferencia, ubicación..."></textarea>
+      </div>
+      <div class="hp-field" aria-hidden="true">
+        <label for="lf-web">No llenar este campo</label>
+        <input id="lf-web" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="lfSend" class="btn-primary">Enviar solicitud</button>
+        <button type="button" id="lfWa" class="btn-wa">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </div>
+      <p id="lfStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:14px;text-align:center;">
+      También puedes escribirnos por <a href="https://www.instagram.com/macrucya/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">Instagram</a>
+    </p>
+  </div>
+</section>
+
+<!-- MACRU HOME -->
+<section id="home">
+  <div class="home-head">
+    <div>
+      <p class="section-eyebrow">MACRU Home</p>
+      <h2 class="section-title">Piedra natural para <em>tu casa</em></h2>
+    </div>
+    <p class="section-sub">Muebles, mesas, ovalines y lazy susan fabricados en mármol, granito y piedra natural.</p>
+  </div>
+  <div class="home-grid">
+    <article class="home-card" data-lb>
+      <button type="button" class="photo home-cover" data-full="img/g/home-isla.webp" data-gw="750" data-gh="913" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/home-isla.webp" width="591" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-072.webp" data-gw="828" data-gh="1034" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-072.webp" width="577" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-075.webp" data-gw="828" data-gh="815" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-075.webp" width="720" height="709" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/interiores-008.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/interiores-008.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-065.webp" data-gw="1200" data-gh="1600" data-cap="Muebles" data-sub="MACRU Home" aria-label="Ver fotos de Muebles"><img src="img/t/banos-065.webp" width="540" height="720" loading="lazy" decoding="async" alt="Muebles de piedra natural, MACRU Home"></button>
+      <div class="home-body">
+        <h3>Muebles</h3>
+        <p>Islas de cocina, muebles de baño y piezas a la medida con cubierta o cuerpo de piedra natural.</p>
+        <span class="home-count">5 fotos</span>
+      </div>
+    </article>
+    <article class="home-card" data-lb>
+      <button type="button" class="photo home-cover" data-full="img/g/interiores-081.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Home" aria-label="Ver fotos de Mesas"><img src="img/t/interiores-081.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Mesas" data-sub="MACRU Home" aria-label="Ver fotos de Mesas"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mesas de piedra natural, MACRU Home" style="object-position:50% 45%"></button>
+      <div class="home-body">
+        <h3>Mesas</h3>
+        <p>Mesas de comedor, de terraza y barras altas en mármol y granito.</p>
+        <span class="home-count">2 fotos</span>
+      </div>
+    </article>
+    <article class="home-card" data-lb>
+      <button type="button" class="photo home-cover" data-full="img/g/banos-042.webp" data-gw="1200" data-gh="1600" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-042.webp" width="540" height="720" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-045.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-045.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/banos-052.webp" data-gw="1600" data-gh="1200" data-cap="Ovalines" data-sub="MACRU Home" aria-label="Ver fotos de Ovalines"><img src="img/t/banos-052.webp" width="720" height="540" loading="lazy" decoding="async" alt="Ovalines de piedra natural, MACRU Home"></button>
+      <div class="home-body">
+        <h3>Ovalines</h3>
+        <p>Lavabos y ovalines tallados en mármol, sobre cubierta o integrados.</p>
+        <span class="home-count">3 fotos</span>
+      </div>
+    </article>
+    <article class="home-card" data-lb>
+      <button type="button" class="photo home-cover" data-full="img/g/home-lazysusan.webp" data-gw="832" data-gh="672" data-cap="Lazy Susan" data-sub="MACRU Home" aria-label="Ver fotos de Lazy Susan"><img src="img/t/home-lazysusan.webp" width="720" height="582" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Home"></button>
+      <button type="button" class="photo home-extra" data-full="img/g/exteriores-043.webp" data-gw="1600" data-gh="1200" data-cap="Lazy Susan" data-sub="MACRU Home" aria-label="Ver fotos de Lazy Susan"><img src="img/t/exteriores-043.webp" width="720" height="540" loading="lazy" decoding="async" alt="Lazy Susan de piedra natural, MACRU Home" style="object-position:50% 45%"></button>
+      <div class="home-body">
+        <h3>Lazy Susan</h3>
+        <p>Bases giratorias de piedra para mesa de comedor o de exterior.</p>
+        <span class="home-count">2 fotos</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand">MACRU<span> Construcciones</span></p>
+      <p class="footer-tagline">Especialistas en mármol natural, cuarzo, granito y porcelanato. Llevamos la perfección en piedra a cada rincón de tu hogar o proyecto comercial.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Servicios</p>
+      <ul class="footer-links">
+        <li><a href="#servicios">Diseño y ejecución de acabados</a></li>
+        <li><a href="#servicios">Muebles y esculturas de piedra</a></li>
+        <li><a href="#servicios">Consultoría de proyectos</a></li>
+        <li><a href="#servicios">Remodelación integral</a></li>
+        <li><a href="#servicios">Construcción desde cero</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Empresa</p>
+      <ul class="footer-links">
+        <li><a href="#home">MACRU Home</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#obra">Proceso de obra</a></li>
+            <li><a href="#proceso">Nuestro proceso</a></li>
+        <li><a href="#contacto">Cotizar</a></li>
+        <li><a href="https://www.instagram.com/macrucya/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 MACRU Construcciones · Todos los derechos reservados<a href="admin.html" class="footer-admin" rel="nofollow">Acceso administrador</a></p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/macrucya/" target="_blank" class="social-link" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://wa.me/527225126855" target="_blank" class="social-link" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/527225126855?text=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20de%20m%C3%A1rmol" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galería de fotos" hidden>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Foto siguiente">›</button>
+  <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
+  <div class="lb-info"><p class="lb-cap" id="lbCap"></p><p class="lb-sub" id="lbSub"></p></div>
+</div>
+
+<script>
+(function () {
+  /* Filtros del portafolio */
+  var grid = document.getElementById('photoGrid');
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-f');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      grid.querySelectorAll('.photo').forEach(function (p) {
+        p.hidden = !(f === 'all' || p.getAttribute('data-cat') === f);
+      });
+    });
+  });
+
+  /* Lightbox: navega entre las fotos visibles del mismo bloque (data-lb) */
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap'), sub = document.getElementById('lbSub');
+  var list = [], idx = 0, lastFocus = null;
+
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var b = list[idx];
+    img.src = b.getAttribute('data-full');
+    img.alt = (b.getAttribute('data-cap') || '') + ' – ' + (b.getAttribute('data-sub') || '');
+    cap.textContent = b.getAttribute('data-cap') || '';
+    sub.textContent = (b.getAttribute('data-sub') || '') + '  ·  ' + (idx + 1) + ' / ' + list.length;
+    var multi = list.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? '' : 'none';
+    document.getElementById('lbNext').style.display = multi ? '' : 'none';
+    var n = list[(idx + 1) % list.length]; if (n) { var pre = new Image(); pre.src = n.getAttribute('data-full'); }
+  }
+  function open(btn) {
+    var box = btn.closest('[data-lb]');
+    list = Array.prototype.filter.call(box.querySelectorAll('.photo, .mat-photo'), function (x) { return !x.hidden; });
+    lastFocus = btn;
+    lb.hidden = false; lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    show(list.indexOf(btn));
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    lb.classList.remove('active'); lb.hidden = true; img.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lb]').forEach(function (box) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.photo, .mat-photo'); if (b && box.contains(b)) open(b);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lbStage') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+
+<nav class="mbar" aria-label="Acciones rápidas">
+  <a class="c" href="#cotizador">Cotizar</a>
+  <a class="w" href="https://wa.me/527225126855?text=Hola%2C%20quiero%20cotizar%20un%20proyecto%20con%20MACRU" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.1-1.33A9.96 9.96 0 0012.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm5.8 14.2c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.05.28-3.53-.74-2.98-1.23-4.9-4.24-5.05-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.46.76-2.17 1.03-2.47.27-.3.6-.37.8-.37h.57c.18 0 .43-.02.66.5.24.55.8 1.9.87 2.04.07.14.12.3.02.5-.1.2-.15.32-.3.5-.15.17-.3.38-.44.5-.15.15-.3.3-.13.6.17.3.75 1.24 1.62 2.01 1.1 1 2.03 1.3 2.33 1.45.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.94.3.15.5.22.57.35.07.13.07.75-.17 1.42z"/></svg> WhatsApp</a>
+</nav>
+<script src="cotizador-config.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+/* ── Leads → Firestore (colección "mensajes") ──
+   Expone window.macruSaveLead(datos) para que cualquier widget (p. ej. un chatbot)
+   mande sus leads a la misma bandeja con canal: 'chatbot'. */
+(function () {
+  var WA_NUMBER = '527225126855';
+  var FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  var cfg = window.MACRU_FIREBASE;
+  var configured = !!(cfg && cfg.apiKey && !/^TU_/.test(cfg.apiKey));
+  var dbp = null;
+
+  function getDb() {
+    if (!configured) return Promise.reject(new Error('no-config'));
+    if (!dbp) {
+      dbp = Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js')])
+        .then(function (m) {
+          var app = m[0].initializeApp(cfg, 'macru-public');
+          return { db: m[1].getFirestore(app), collection: m[1].collection, addDoc: m[1].addDoc, ts: m[1].serverTimestamp };
+        })
+        .catch(function (e) { dbp = null; throw e; });
+    }
+    return dbp;
+  }
+
+  function clip(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+
+  window.macruSaveLead = function (d) {
+    var canal = ['formulario', 'whatsapp', 'chatbot'].indexOf(d.canal) > -1 ? d.canal : 'formulario';
+    return getDb().then(function (f) {
+      var ref = window.macruRef && window.macruRef();
+      return f.addDoc(f.collection(f.db, 'mensajes'), Object.assign({
+        canal: canal,
+        nombre: clip(d.nombre, 100),
+        telefono: clip(d.telefono, 30),
+        email: clip(d.email, 120),
+        servicio: clip(d.servicio, 80),
+        mensaje: clip(d.mensaje, 2000),
+        estado: 'nuevo',
+        leido: false,
+        creado: f.ts(),
+        origen: clip((d.origen || location.pathname || '/') + (ref ? ' · socio:' + ref.id : ''), 200)
+      }, ref ? { ref: ref.id } : {}));
+    });
+  };
+
+  var form = document.getElementById('leadForm');
+  if (!form) return;
+  var btnSend = document.getElementById('lfSend');
+  var btnWa = document.getElementById('lfWa');
+  var status = document.getElementById('lfStatus');
+  var lastSent = 0;
+
+  form.addEventListener('focusin', function () { if (configured) getDb().catch(function () {}); }, { once: true });
+
+  function say(kind, html) {
+    status.hidden = false;
+    status.setAttribute('data-kind', kind);
+    status.innerHTML = html;
+  }
+  function read() {
+    var g = function (n) { return form.elements[n].value; };
+    return { nombre: g('nombre').trim(), telefono: g('telefono').trim(), email: g('email').trim(), servicio: g('servicio'), mensaje: g('mensaje').trim() };
+  }
+  function check(d) {
+    var bad = [];
+    var digits = d.telefono.replace(/\D/g, '');
+    if (d.nombre.length < 2) bad.push('nombre');
+    if (digits.length < 10 || digits.length > 13) bad.push('telefono');
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad.push('email');
+    ['nombre', 'telefono', 'email'].forEach(function (n) { form.elements[n].classList.toggle('invalid', bad.indexOf(n) > -1); });
+    if (bad.length) {
+      var msg = bad[0] === 'nombre' ? 'Escribe tu nombre.' : bad[0] === 'telefono' ? 'Escribe tu teléfono a 10 dígitos para poder contactarte.' : 'Revisa tu correo, parece incompleto.';
+      say('err', msg);
+      form.elements[bad[0]].focus();
+      return false;
+    }
+    return true;
+  }
+  function waText(d) {
+    var t = 'Hola, soy ' + d.nombre + '. Me interesa cotizar' + (d.servicio ? ': ' + d.servicio : ' un trabajo con MACRU') + '.';
+    if (d.mensaje) t += '\n' + d.mensaje;
+    return t;
+  }
+  function waUrl(d) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(d)); }
+  function spam() { return !!form.elements.website.value; }
+  function busy(on) { btnSend.disabled = on; btnWa.disabled = on; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = read();
+    if (!check(d)) return;
+    if (spam()) { say('ok', 'Recibimos tu solicitud.'); form.reset(); return; }
+    if (Date.now() - lastSent < 15000) { say('info', 'Tu solicitud ya se envió. Danos unos segundos antes de enviar otra.'); return; }
+    busy(true);
+    say('info', 'Enviando…');
+    window.macruSaveLead(Object.assign({ canal: 'formulario' }, d)).then(function () {
+      lastSent = Date.now();
+      say('ok', 'Recibimos tu solicitud, ' + d.nombre.split(' ')[0] + '. Te contactamos por teléfono o WhatsApp el siguiente día hábil.');
+      form.reset();
+    }).catch(function () {
+      say('err', 'No pudimos enviar tu solicitud en este momento. Escríbenos directo por <a href="' + waUrl(d) + '" target="_blank" rel="noopener">WhatsApp</a> y te atendemos ahí.');
+    }).then(function () { busy(false); });
+  });
+
+  btnWa.addEventListener('click', function () {
+    var d = read();
+    if (!check(d)) return;
+    if (!spam() && Date.now() - lastSent >= 15000) {
+      lastSent = Date.now();
+      window.macruSaveLead(Object.assign({ canal: 'whatsapp' }, d)).catch(function () {});
+    }
+    window.open(waUrl(d), '_blank', 'noopener');
+    say('info', 'Abrimos WhatsApp con tu solicitud. Solo falta que presiones enviar.');
+  });
+})();
+</script>
+
+<script>
+/* ───────── Cotizador ───────── */
+(function () {
+  var C = window.MACRU_COTIZADOR; if (!C) return;
+  var WA = '527225126855';
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { proy: 'piso', qty: C.proyectos.piso.def, nivel: 'esencial', mat: 'con' };
+  var mxn = function (n) { return '$' + (Math.round(n / 100) * 100).toLocaleString('es-MX'); };
+  function socio() { return window.macruRef && window.macruRef(); }
+
+  function opts(el, list, key) {
+    el.innerHTML = list.map(function (o) {
+      return '<button type="button" class="cz-opt" data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (st[key] === o[0]) + '"><strong>' + o[1] + '</strong>' + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</button>';
+    }).join('');
+  }
+  function drawOpts() {
+    opts($('czProy'), Object.keys(C.proyectos).map(function (k) { return [k, C.proyectos[k].nombre, 'Por ' + C.proyectos[k].unidad]; }), 'proy');
+    opts($('czNivel'), Object.keys(C.niveles).map(function (k) { return [k, C.niveles[k].nombre, C.niveles[k].desc]; }), 'nivel');
+    var s = socio();
+    opts($('czMat'), [['con', s && s.fijo ? 'Material de ' + s.nombre + ' + instalación' : 'Material + instalación', 'Nosotros conseguimos todo'],
+                      ['sin', 'Solo instalación', 'Ya tengo el material']], 'mat');
+  }
+  function setQtyUI() {
+    var P = C.proyectos[st.proy], r = $('czRange'), q = $('czQty');
+    r.min = P.min; r.max = Math.min(P.max, P.def * 6); r.step = P.paso; r.value = st.qty; q.min = P.min; q.max = P.max; q.step = P.paso; q.value = st.qty;
+    $('czUnit').textContent = P.unidad;
+  }
+  function rango() {
+    var P = C.proyectos[st.proy], i = P.instalacion[st.nivel], m = P.material[st.nivel];
+    var lo = i[0] + (st.mat === 'con' ? m[0] : 0), hi = i[1] + (st.mat === 'con' ? m[1] : 0);
+    return [lo * st.qty, hi * st.qty];
+  }
+  function resumen() {
+    var P = C.proyectos[st.proy], s = socio();
+    return [['Proyecto', P.nombre], ['Medida', st.qty + ' ' + P.unidad], ['Acabado', C.niveles[st.nivel].nombre],
+            ['Material', st.mat === 'con' ? (s && s.fijo ? 'De ' + s.nombre + ' + instalación' : 'Incluido') : 'Solo instalación']];
+  }
+  function draw() {
+    $('czDl').innerHTML = resumen().map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
+    if (C.MOSTRAR_PRECIOS) {
+      var r = rango();
+      $('czPrice').innerHTML = '<p class="lbl">Estimado</p><p class="val">' + mxn(r[0]) + ' – ' + mxn(r[1]) + '</p><small>MXN, IVA no incluido. Precio final después de la visita de medición.</small>';
+    } else {
+      $('czPrice').innerHTML = '<p class="lbl">Precio</p><p class="val" style="font-size:22px">Te lo enviamos hoy</p><small>Déjanos tu nombre y teléfono y te mandamos la cotización con material e instalación.</small>';
+    }
+    document.querySelectorAll('.cz-opt').forEach(function (b) { b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cz-opt'); if (!b) return;
+    st[b.dataset.k] = b.dataset.v;
+    if (b.dataset.k === 'proy') { st.qty = C.proyectos[st.proy].def; setQtyUI(); }
+    draw();
+  });
+  $('czRange').addEventListener('input', function () { st.qty = +this.value; $('czQty').value = st.qty; draw(); });
+  $('czQty').addEventListener('input', function () {
+    var P = C.proyectos[st.proy], v = parseFloat(this.value);
+    if (!isNaN(v) && v > 0) { st.qty = Math.min(P.max, Math.max(P.min, v)); $('czRange').value = st.qty; draw(); }
+  });
+
+  /* visita de medición */
+  var form = $('czForm'), chk = $('czVisita');
+  var man = new Date(Date.now() + 864e5); form.elements.fecha.min = man.toISOString().slice(0, 10);
+  chk.addEventListener('change', function () { $('czVisit').hidden = !chk.checked; $('czSend').textContent = chk.checked ? 'Agendar visita' : 'Recibir cotización'; });
+
+  function datos() {
+    var g = function (n) { return form.elements[n].value.trim(); };
+    return { nombre: g('nombre'), telefono: g('telefono'), zona: g('zona'), visita: chk.checked, fecha: g('fecha'), horario: g('horario') };
+  }
+  function valida(d) {
+    var ok = true;
+    [['nombre', d.nombre.length >= 2], ['telefono', /^\d{10,13}$/.test(d.telefono.replace(/\D/g, ''))], ['fecha', !d.visita || !!d.fecha]].forEach(function (x) {
+      form.elements[x[0]].classList.toggle('invalid', !x[1]); if (!x[1]) ok = false;
+    });
+    if (!ok) say('err', 'Revisa los campos marcados: nombre, teléfono a 10 dígitos' + (d.visita ? ' y fecha de la visita' : '') + '.');
+    return ok;
+  }
+  function texto(d) {
+    var t = resumen().map(function (x) { return x[0] + ': ' + x[1]; }).join('\n');
+    if (C.MOSTRAR_PRECIOS) { var r = rango(); t += '\nEstimado mostrado: ' + mxn(r[0]) + ' – ' + mxn(r[1]) + ' MXN'; }
+    if (d.zona) t += '\nZona: ' + d.zona;
+    if (d.visita) t += '\nVisita de medición: ' + d.fecha + ', ' + d.horario;
+    return t;
+  }
+  function say(k, h) { var s = $('czStatus'); s.hidden = false; s.dataset.kind = k; s.innerHTML = h; }
+  function wa(d) {
+    var s = socio();
+    var t = 'Hola, soy ' + d.nombre + '. ' + (d.visita ? 'Quiero agendar una visita de medición.' : 'Quiero una cotización.') + '\n' + texto(d);
+    if (s) t += '\n\nReferido por: ' + s.nombre;
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+  }
+  var last = 0;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = datos(); if (form.elements.website.value) return; if (!valida(d)) return;
+    if (Date.now() - last < 15000) { say('ok', 'Ya recibimos tu solicitud. Te contactamos pronto.'); return; }
+    var btn = $('czSend'); btn.disabled = true;
+    var P = C.proyectos[st.proy];
+    (window.macruSaveLead ? window.macruSaveLead({ canal: 'formulario', nombre: d.nombre, telefono: d.telefono, email: '',
+        servicio: (d.visita ? 'Visita de medición · ' : 'Cotizador · ') + P.nombre, mensaje: texto(d), origen: '/#cotizador' }) : Promise.reject())
+      .then(function () {
+        last = Date.now();
+        say('ok', d.visita ? 'Listo, ' + d.nombre.split(' ')[0] + '. Te llamamos para confirmar la visita del ' + d.fecha + '.'
+                           : 'Listo, ' + d.nombre.split(' ')[0] + '. Te mandamos tu cotización por WhatsApp o teléfono.');
+      })
+      .catch(function () { say('err', 'No pudimos enviar tu solicitud. <a href="' + wa(d) + '" target="_blank" rel="noopener">Mándala por WhatsApp aquí</a>.'); })
+      .then(function () { btn.disabled = false; });
+  });
+  $('czWa').addEventListener('click', function () {
+    var d = datos(); if (!valida(d)) return;
+    window.open(wa(d), '_blank', 'noopener');
+  });
+
+  drawOpts(); setQtyUI(); draw();
+  document.addEventListener('DOMContentLoaded', function () { drawOpts(); draw(); }); // socio.js (defer) ya cargó
+})();
+</script>
+</body>
+</html>

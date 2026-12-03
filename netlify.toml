@@ -1,0 +1,16 @@
+# Netlify: la carpeta "public" es el sitio; "netlify/functions" son las funciones de Meta.
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# El panel no debe aparecer en Google ni guardarse en caché.
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
